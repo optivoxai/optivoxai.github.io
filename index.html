@@ -2,862 +2,1386 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ReelEarn - Watch & Earn</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>KytroHQ — Watch. Create. Earn.</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 :root{
---bg:#090b10;
---panel:#141720;
---border:#252a36;
---text:#fff;
---muted:#9299aa;
---accent:#8b5cf6;
---green:#22c55e;
+ --bg:#08090c;
+ --surface:#111318;
+ --surface2:#191c23;
+ --border:#272a32;
+ --text:#f7f7f8;
+ --muted:#9296a2;
+ --accent:#a78bfa;
+ --accent2:#7c3aed;
+ --green:#36d399;
 }
-
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-background:var(--bg);
-color:var(--text);
-font-family:Inter,Arial,sans-serif;
-min-height:100vh;
+ background:var(--bg);color:var(--text);
+ font-family:Inter,Arial,sans-serif;
+ min-height:100vh;
 }
-
-button{cursor:pointer;font:inherit;border:0;color:inherit}
-button:active{transform:scale(.96)}
-
-.app{min-height:100vh}
-
-.sidebar{
-position:fixed;
-left:0;top:0;bottom:0;
-width:235px;
-padding:30px 20px;
-background:#10131b;
-border-right:1px solid var(--border);
-z-index:10;
+button,input,textarea{font:inherit}
+button{cursor:pointer;color:inherit}
+.hidden{display:none!important}
+.cat-logo{
+ width:38px;height:38px;background:#000;
+ border-radius:50%;display:grid;place-items:center;
+ border:1px solid #303038;flex-shrink:0;
 }
-
-.logo{
-font-size:27px;
-font-weight:900;
-margin-bottom:45px;
-}
-.logo span{color:var(--accent)}
-
-.nav-item{
-display:flex;
-align-items:center;
-gap:14px;
-padding:15px;
-margin-bottom:9px;
-border-radius:12px;
-color:var(--muted);
-cursor:pointer;
-font-size:15px;
-}
-.nav-item:hover,.nav-item.active{
-background:#27213c;
-color:white;
-}
-
-.main{
-margin-left:235px;
-padding:22px;
-min-height:100vh;
-}
-
-.topbar{
-max-width:1100px;
-margin:auto;
-display:flex;
-align-items:center;
-justify-content:space-between;
-margin-bottom:20px;
-}
-
-.wallet{
-background:#191c28;
-border:1px solid var(--border);
-border-radius:14px;
-padding:11px 17px;
-display:flex;
-align-items:center;
-gap:10px;
-font-weight:bold;
-}
-
-.wallet strong{color:#a78bfa}
-
-.content{
-display:flex;
-justify-content:center;
-align-items:flex-start;
-gap:25px;
-}
-
-.feed{
-width:390px;
-height:min(790px,calc(100vh - 120px));
-min-height:500px;
-background:#000;
-border-radius:20px;
-overflow:hidden;
-position:relative;
-border:1px solid #292d38;
-}
-
-.video{
-width:100%;
-height:100%;
-object-fit:cover;
-background:#171717;
-}
-
-.video-overlay{
-position:absolute;
-inset:0;
-background:linear-gradient(
-transparent 45%,
-rgba(0,0,0,.25) 60%,
-rgba(0,0,0,.85) 100%
-);
-pointer-events:none;
-}
-
-.feed-header{
-position:absolute;
-top:15px;
-left:15px;
-right:15px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-z-index:3;
-}
-
-.feed-label{
-background:#0008;
-padding:8px 13px;
-border-radius:30px;
-font-size:13px;
-backdrop-filter:blur(10px);
-}
-
-.sound{
-background:#0009;
-padding:10px;
-border-radius:50%;
-}
-
-.video-info{
-position:absolute;
-bottom:25px;
-left:18px;
-right:75px;
-z-index:3;
-}
-
-.creator{
-display:flex;
-align-items:center;
-gap:10px;
-margin-bottom:12px;
-}
-
-.avatar{
-width:38px;height:38px;
-border-radius:50%;
-background:linear-gradient(135deg,#f472b6,#8b5cf6);
-display:grid;
-place-items:center;
-font-weight:bold;
-}
-
-.follow{
-background:white;
-color:black;
-padding:7px 13px;
-border-radius:7px;
-font-size:12px;
-font-weight:bold;
-}
-
-.caption{
-font-size:14px;
-line-height:1.5;
-margin-bottom:14px;
-}
-
-.watch-status{
-font-size:12px;
-color:#ddd;
-display:flex;
-gap:8px;
-align-items:center;
-}
-
-.earning-bar{
-height:4px;
-background:#ffffff50;
-border-radius:10px;
-margin-top:8px;
-overflow:hidden;
-}
-.earning-progress{
-height:100%;
-width:0;
-background:#a78bfa;
-transition:width .3s;
-}
-
-.actions{
-position:absolute;
-right:13px;
-bottom:35px;
-display:flex;
-flex-direction:column;
-gap:20px;
-align-items:center;
-z-index:4;
-}
-
-.action{
-display:flex;
-flex-direction:column;
-align-items:center;
-gap:5px;
-background:transparent;
-font-size:12px;
-}
-
-.action-icon{font-size:25px}
-.action.active .action-icon{color:#fb5285}
-
-.side-panel{
-width:260px;
-padding-top:15px;
-}
-
-.panel-card{
-background:var(--panel);
-border:1px solid var(--border);
-border-radius:16px;
-padding:20px;
-margin-bottom:17px;
-}
-
-.panel-card h3{
-font-size:15px;
-margin-bottom:16px;
-}
-
-.stat{
-display:flex;
-justify-content:space-between;
-margin:12px 0;
-font-size:13px;
-color:var(--muted);
-}
-.stat strong{color:white}
-
+.cat-logo svg{width:25px;height:25px}
+.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:900;letter-spacing:-1px}
+.brand span{color:#b49aff}
+.muted{color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}
 .primary{
-width:100%;
-padding:13px;
-border-radius:10px;
-background:var(--accent);
-font-weight:bold;
+ background:#a78bfa;color:#09090d;border:0;
+ padding:12px 17px;border-radius:10px;
+ font-weight:800;transition:.2s;
 }
-
+.primary:hover{background:#c4b5fd;transform:translateY(-2px)}
 .secondary{
-background:#292d3b;
-padding:11px;
-border-radius:9px;
-width:100%;
-margin-top:10px;
+ background:var(--surface2);border:1px solid var(--border);
+ padding:11px 15px;border-radius:10px;
+}
+.danger{color:#ff7070}
+input,textarea{
+ width:100%;background:#0b0d12;color:white;
+ border:1px solid var(--border);
+ padding:13px;border-radius:10px;outline:none;
+}
+input:focus,textarea:focus{border-color:var(--accent)}
+label{font-size:13px;color:#c6c6d0;display:block;margin-bottom:8px}
+.field{margin-bottom:17px}
+button:disabled{opacity:.45;cursor:not-allowed}
+
+/* AUTH */
+#auth{
+ min-height:100vh;display:grid;place-items:center;
+ padding:20px;
+ background:radial-gradient(ellipse at 50% 0%,#38245b 0%,#08090c 52%);
+}
+.auth-card{
+ width:min(420px,100%);padding:35px;
+ background:#111318;border:1px solid var(--border);
+ border-radius:22px;
+ box-shadow:0 25px 100px #0008;
+}
+.auth-brand{justify-content:center;margin-bottom:28px}
+.auth-card h1{text-align:center;font-size:25px;margin-bottom:9px}
+.auth-card>p{text-align:center;color:var(--muted);font-size:13px;margin-bottom:27px}
+.auth-tabs{display:flex;background:#08090c;padding:4px;border-radius:10px;margin-bottom:25px}
+.auth-tabs button{flex:1;padding:11px;background:transparent;border:0;color:var(--muted);border-radius:8px}
+.auth-tabs button.active{background:#272331;color:white}
+.auth-submit{width:100%;margin-top:5px}
+.auth-bottom{text-align:center;font-size:11px;color:var(--muted);margin-top:20px;line-height:1.7}
+#authError{color:#ff7777;font-size:12px;margin-bottom:12px}
+
+/* APPLICATION */
+#app{min-height:100vh}
+.sidebar{
+ width:245px;position:fixed;inset:0 auto 0 0;
+ background:#0d0f14;border-right:1px solid var(--border);
+ padding:27px 18px;z-index:20;
+ display:flex;flex-direction:column;
+}
+.sidebar .brand{margin:0 0 42px 8px}
+.nav-label{font-size:10px;letter-spacing:2px;color:#666b79;padding:0 12px;margin:15px 0}
+.nav-btn{
+ display:flex;align-items:center;gap:15px;
+ padding:14px;border-radius:11px;margin-bottom:6px;
+ color:#a1a4af;background:transparent;border:0;
+ text-align:left;width:100%;font-size:14px;
+ transition:.2s;
+}
+.nav-btn:hover,.nav-btn.active{background:#292137;color:#fff}
+.nav-btn .emoji{font-size:20px;transition:transform .25s}
+.nav-btn:hover .emoji{transform:translate(3px,-3px) rotate(-8deg)}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--border);padding-top:20px}
+.user-mini{display:flex;align-items:center;gap:10px;padding:8px}
+.avatar{
+ width:37px;height:37px;border-radius:50%;
+ background:linear-gradient(135deg,#8b5cf6,#ec4899);
+ display:grid;place-items:center;font-weight:900;
+}
+.user-mini-info{min-width:0;flex:1}
+.user-mini-info b{font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis}
+.user-mini-info small{font-size:10px;color:var(--muted)}
+
+.main{margin-left:245px;min-height:100vh;padding:22px 35px 50px}
+.topbar{
+ max-width:1150px;margin:auto;display:flex;
+ justify-content:space-between;align-items:center;
+ margin-bottom:25px;
+}
+.top-mobile-brand{display:none}
+.top-right{display:flex;align-items:center;gap:13px}
+.wallet-pill{
+ background:#17141f;border:1px solid #46336c;
+ border-radius:12px;padding:10px 15px;
+ display:flex;align-items:center;gap:9px;font-size:13px;
+}
+.wallet-pill strong{color:#c4b5fd}
+.content{max-width:1150px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.page-title{font-size:25px;font-weight:800;margin-bottom:7px;letter-spacing:-.7px}
+.page-subtitle{color:var(--muted);font-size:13px;margin-bottom:25px}
+
+/* FEED */
+.feed-layout{display:flex;justify-content:center;gap:35px}
+.feed{
+ position:relative;width:390px;height:min(780px,calc(100vh - 115px));
+ min-height:550px;border-radius:19px;overflow:hidden;
+ background:#15151a;border:1px solid #30303b;
+ isolation:isolate;
+}
+.reel-video{width:100%;height:100%;object-fit:cover;display:block}
+.reel-gradient{
+ position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,#0007 0%,transparent 23%,transparent 48%,#000b 100%);
+}
+.reel-top{
+ position:absolute;top:15px;left:15px;right:15px;
+ display:flex;align-items:center;justify-content:space-between;
+ z-index:3;
+}
+.reel-tag{background:#0009;padding:8px 12px;border-radius:30px;font-size:11px;backdrop-filter:blur(10px)}
+.icon-btn{
+ width:38px;height:38px;border-radius:50%;
+ background:#0009;border:1px solid #ffffff35;
+ display:grid;place-items:center;font-size:17px;
+}
+.reel-bottom{position:absolute;left:17px;right:70px;bottom:22px;z-index:3}
+.creator-row{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.creator-name{font-size:13px;font-weight:700}
+.creator-sub{font-size:10px;color:#ccc;margin-top:3px}
+.follow-btn{
+ padding:7px 12px;border:1px solid white;border-radius:7px;
+ background:transparent;font-size:10px;font-weight:700;
+}
+.reel-title{font-size:14px;font-weight:700;margin-bottom:6px}
+.reel-caption{font-size:12px;line-height:1.5;color:#e6e6e6}
+.watch-meter{margin-top:13px;font-size:10px;color:#e4e4e4}
+.meter-line{height:3px;background:#ffffff55;border-radius:10px;margin-top:7px;overflow:hidden}
+.meter-fill{height:100%;width:0;background:#b69aff;transition:width .2s}
+.reel-actions{
+ position:absolute;right:12px;bottom:27px;z-index:4;
+ display:flex;flex-direction:column;gap:17px;align-items:center;
+}
+.action{
+ display:flex;flex-direction:column;align-items:center;gap:4px;
+ background:transparent;border:0;font-size:10px;
+}
+.action-icon{font-size:24px;transition:transform .2s}
+.action:hover .action-icon{transform:translateY(-5px) scale(1.18)}
+.action.liked .action-icon{color:#ff4c87}
+.earn-hint{font-size:10px;color:#c8b5ff;margin-top:7px}
+
+/* SIDE PANEL */
+.feed-aside{width:250px;padding-top:5px}
+.card{
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:15px;padding:20px;margin-bottom:16px;
+}
+.card h3{font-size:14px;margin-bottom:16px}
+.balance-number{font-size:35px;font-weight:900;color:#c4b5fd}
+.balance-label{font-size:11px;color:var(--muted);margin-top:5px}
+.divider{height:1px;background:var(--border);margin:16px 0}
+.stat-row{display:flex;justify-content:space-between;margin:12px 0;font-size:12px;color:var(--muted)}
+.stat-row b{color:white}
+.how-row{display:flex;gap:10px;align-items:center;margin:15px 0;font-size:12px;color:#d4d4d8}
+.how-row span{font-size:18px}
+
+/* WALLET */
+.wallet-hero{
+ padding:30px;border-radius:18px;
+ background:linear-gradient(120deg,#4c2788,#7c3aed,#a78bfa);
+ margin-bottom:20px;
+}
+.wallet-hero .balance-number{font-size:42px;color:white;margin:9px 0}
+.grid-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.grid-stat{background:var(--surface);border:1px solid var(--border);padding:20px;border-radius:14px}
+.grid-stat strong{font-size:25px;display:block;margin-top:10px}
+.grid-stat span{font-size:12px;color:var(--muted)}
+
+/* CREATOR */
+.upload-box{
+ border:1px dashed #5d4b85;border-radius:17px;
+ padding:28px;background:#121019;margin-bottom:20px;
+}
+.upload-box h3{margin-bottom:18px;font-size:16px}
+.upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.file-drop{
+ display:grid;place-items:center;min-height:130px;
+ border:1px dashed #555065;border-radius:12px;
+ cursor:pointer;background:#0c0d12;
+}
+.file-drop:hover{border-color:var(--accent)}
+.file-drop span{font-size:30px}
+.file-drop p{font-size:12px;color:var(--muted);margin-top:9px}
+#videoFile{display:none}
+.preview-video{width:100%;max-height:230px;object-fit:contain;background:black;border-radius:10px;margin-top:12px}
+.creator-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.creator-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.creator-item video{width:100%;height:150px;object-fit:cover;background:#222}
+.creator-item-info{padding:13px}
+.creator-item-info b{font-size:12px}
+.creator-item-info p{font-size:10px;color:var(--muted);margin-top:6px}
+
+/* ADMIN */
+.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:23px}
+.admin-box{background:var(--surface);border:1px solid var(--border);padding:21px;border-radius:14px}
+.admin-box span{font-size:12px;color:var(--muted)}
+.admin-box strong{display:block;font-size:29px;margin-top:9px}
+.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-bottom:20px}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{padding:15px;text-align:left;border-bottom:1px solid var(--border);font-size:12px}
+th{color:var(--muted);font-weight:600}
+td{color:#e5e5e5}
+.badge{padding:5px 9px;border-radius:20px;background:#1d362d;color:#6ee7b7;font-size:10px}
+.comment-item{padding:12px 0;border-bottom:1px solid var(--border);font-size:12px}
+
+/* TOAST */
+#toast{
+ position:fixed;bottom:25px;left:50%;
+ transform:translateX(-50%);
+ padding:13px 20px;border-radius:12px;
+ background:#282333;border:1px solid #52416d;
+ box-shadow:0 10px 30px #0008;z-index:100;
+ font-size:12px;display:none;max-width:90%;
 }
 
-.section{
-display:none;
-max-width:850px;
-margin:25px auto;
+/* EMOJI */
+.float-emoji{
+ position:absolute;z-index:15;pointer-events:none;
+ font-size:35px;animation:floatUp 1s ease-out forwards;
 }
-.section.active{display:block}
-
-.section-title{
-font-size:25px;
-margin-bottom:22px;
-}
-
-.balance-card{
-padding:30px;
-border-radius:18px;
-background:linear-gradient(120deg,#5429b7,#a855f7);
-margin-bottom:20px;
-}
-
-.balance-card h1{
-font-size:38px;
-margin:10px 0;
-}
-
-.reward-grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:16px;
-}
-
-.reward{
-background:var(--panel);
-border:1px solid var(--border);
-padding:20px;
-border-radius:15px;
-}
-
-.reward .emoji{font-size:35px}
-.reward h3{margin:12px 0}
-.reward p{color:var(--muted);font-size:13px;margin-bottom:15px}
-.reward button{background:var(--accent);padding:11px;border-radius:9px;width:100%;font-weight:bold}
-
-.history{
-background:var(--panel);
-padding:18px;
-border-radius:14px;
-margin-top:18px;
-}
-
-.history-row{
-display:flex;
-justify-content:space-between;
-padding:13px 0;
-border-bottom:1px solid var(--border);
-font-size:13px;
+@keyframes floatUp{
+ 0%{opacity:0;transform:translateY(0) scale(.5)}
+ 20%{opacity:1}
+ 100%{opacity:0;transform:translateY(-130px) scale(1.7) rotate(20deg)}
 }
 
 .mobile-nav{display:none}
 
-.toast{
-position:fixed;
-bottom:25px;
-left:50%;
-transform:translateX(-50%);
-background:#27213c;
-padding:13px 22px;
-border-radius:12px;
-z-index:100;
-display:none;
-box-shadow:0 5px 30px #0008;
-font-size:14px;
+/* RESPONSIVE */
+@media(max-width:1050px){
+ .sidebar{width:205px}
+ .main{margin-left:205px;padding:20px}
+ .feed-aside{width:210px}
+ .feed{width:360px}
+ .creator-list{grid-template-columns:repeat(2,1fr)}
 }
-
-@media(max-width:900px){
-.sidebar{width:75px;padding:25px 10px}
-.logo{font-size:18px;text-align:center}
-.logo .full{display:none}
-.nav-item{justify-content:center;padding:15px 5px}
-.nav-item .nav-text{display:none}
-.main{margin-left:75px}
-.side-panel{display:none}
+@media(max-width:760px){
+ .sidebar{display:none}
+ .main{margin:0;padding:0 0 75px}
+ .topbar{
+  position:sticky;top:0;z-index:15;
+  padding:12px 15px;background:#0b0c10ed;
+  border-bottom:1px solid var(--border);margin:0;
+ }
+ .top-mobile-brand{display:flex}
+ .topbar>h2{display:none}
+ .wallet-pill{padding:8px 11px;font-size:11px}
+ .feed-layout{display:block}
+ .feed{
+  width:100%;height:calc(100dvh - 130px);
+  min-height:480px;border-radius:0;border:0;
+ }
+ #home{margin:0}
+ .feed-aside{display:none}
+ .content{width:100%}
+ .page:not(#home){padding:22px 16px 100px}
+ .mobile-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  height:64px;background:#111319f5;
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;
+  align-items:center;z-index:25;
+  backdrop-filter:blur(15px);
+ }
+ .mobile-nav button{
+  background:transparent;border:0;
+  display:flex;flex-direction:column;gap:4px;
+  align-items:center;color:var(--muted);font-size:20px;
+ }
+ .mobile-nav small{font-size:9px}
+ .mobile-nav button.active{color:#c4b5fd}
+ .admin-grid{grid-template-columns:1fr 1fr}
+ .upload-grid{grid-template-columns:1fr}
+ .grid-stats{grid-template-columns:1fr 1fr}
 }
-
-@media(max-width:600px){
-body{overflow:hidden}
-.sidebar{display:none}
-.main{margin:0;padding:0;height:100dvh}
-.topbar{
-position:absolute;
-top:0;left:0;right:0;
-z-index:15;
-padding:13px 15px;
-margin:0;
-pointer-events:none;
-}
-.topbar>*{pointer-events:auto}
-.topbar h2{font-size:18px}
-.wallet{padding:9px 12px;font-size:13px}
-.content{display:block}
-.feed{
-width:100%;
-height:100dvh;
-min-height:0;
-border:0;
-border-radius:0;
-}
-.mobile-nav{
-display:flex;
-position:fixed;
-bottom:0;left:0;right:0;
-height:62px;
-background:#10131bf2;
-justify-content:space-around;
-align-items:center;
-z-index:20;
-border-top:1px solid var(--border);
-}
-.mobile-nav button{
-background:transparent;
-font-size:23px;
-display:flex;
-flex-direction:column;
-align-items:center;
-gap:3px;
-}
-.mobile-nav small{font-size:9px;color:var(--muted)}
-.section{
-position:fixed;
-inset:0;
-z-index:30;
-background:var(--bg);
-overflow-y:auto;
-padding:75px 17px 85px;
-margin:0;
-}
-.reward-grid{grid-template-columns:1fr 1fr}
-}
-
-@media(min-width:601px) and (max-height:650px){
-.feed{height:calc(100vh - 95px);min-height:450px}
+@media(max-width:400px){
+ .creator-list{grid-template-columns:1fr 1fr}
+ .admin-grid{grid-template-columns:1fr 1fr}
+ .wallet-pill{font-size:10px}
 }
 </style>
 </head>
-
 <body>
-<div class="app">
+
+<!-- AUTHENTICATION -->
+<section id="auth">
+ <div class="auth-card">
+  <div class="brand auth-brand">
+   <div class="cat-logo">
+    <svg viewBox="0 0 32 32" fill="white">
+     <path d="M5 13 4 3l9 6a14 14 0 0 1 6 0l9-6-1 10c2 3 3 6 2 10-2 6-7 8-13 8S4 29 3 23c-1-4 0-7 2-10Z"/>
+     <path d="M10 18h3m6 0h3" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+     <path d="M14 23q2 2 4 0" stroke="#000" fill="none" stroke-width="1.8"/>
+    </svg>
+   </div>
+   Kytro<span>HQ</span>
+  </div>
+  <h1 id="authTitle">Welcome to KytroHQ</h1>
+  <p id="authDescription">Watch reels. Create content. Earn points.</p>
+
+  <div class="auth-tabs">
+   <button id="loginTab" class="active" onclick="setAuthMode('login')">Login</button>
+   <button id="signupTab" onclick="setAuthMode('signup')">Sign Up</button>
+  </div>
+
+  <div id="authError"></div>
+
+  <form id="authForm">
+   <div class="field" id="nameField" style="display:none">
+    <label>Full Name</label>
+    <input id="authName" placeholder="Your name">
+   </div>
+   <div class="field">
+    <label>Email Address</label>
+    <input id="authEmail" type="email" required placeholder="you@example.com">
+   </div>
+   <div class="field">
+    <label>Password</label>
+    <input id="authPassword" type="password" required minlength="6" placeholder="Minimum 6 characters">
+   </div>
+   <button class="primary auth-submit" id="authSubmit">Login to KytroHQ →</button>
+  </form>
+  <div class="auth-bottom">
+   By continuing, you agree to use KytroHQ responsibly.<br>
+   Demo version · Local account storage
+  </div>
+ </div>
+</section>
+
+<!-- MAIN APPLICATION -->
+<div id="app" class="hidden">
 
 <aside class="sidebar">
-<div class="logo">Reel<span>Earn</span></div>
+ <div class="brand">
+  <div class="cat-logo">
+   <svg viewBox="0 0 32 32" fill="white">
+    <path d="M5 13 4 3l9 6a14 14 0 0 1 6 0l9-6-1 10c2 3 3 6 2 10-2 6-7 8-13 8S4 29 3 23c-1-4 0-7 2-10Z"/>
+    <path d="M10 18h3m6 0h3" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M14 23q2 2 4 0" stroke="#000" fill="none" stroke-width="1.8"/>
+   </svg>
+  </div>
+  Kytro<span>HQ</span>
+ </div>
 
-<div class="nav-item active" onclick="showSection('home',this)">
-<span>⌂</span><span class="nav-text">Home Feed</span>
-</div>
-<div class="nav-item" onclick="showSection('wallet',this)">
-<span>◈</span><span class="nav-text">My Wallet</span>
-</div>
-<div class="nav-item" onclick="showSection('rewards',this)">
-<span>🎁</span><span class="nav-text">Rewards</span>
-</div>
-<div class="nav-item" onclick="showSection('history',this)">
-<span>◷</span><span class="nav-text">History</span>
-</div>
+ <div class="nav-label">MENU</div>
+ <button class="nav-btn active" data-page="home" onclick="navigate('home')"><span class="emoji">⌂</span> Home Feed</button>
+ <button class="nav-btn" data-page="wallet" onclick="navigate('wallet')"><span class="emoji">💎</span> My Wallet</button>
+ <button class="nav-btn" data-page="creator" onclick="navigate('creator')"><span class="emoji">🎬</span> Creator Studio</button>
+ <button class="nav-btn" data-page="history" onclick="navigate('history')"><span class="emoji">◷</span> Activity</button>
+
+ <div id="adminNav" class="hidden">
+  <div class="nav-label">MANAGEMENT</div>
+  <button class="nav-btn" data-page="admin" onclick="navigate('admin')"><span class="emoji">⚙️</span> Admin Panel</button>
+ </div>
+
+ <div class="sidebar-bottom">
+  <div class="user-mini">
+   <div class="avatar" id="sideAvatar">K</div>
+   <div class="user-mini-info">
+    <b id="sideName">User</b>
+    <small id="sideID">ID: ---</small>
+   </div>
+   <button onclick="logout()" title="Logout" style="background:none;border:0">↪</button>
+  </div>
+ </div>
 </aside>
 
 <main class="main">
+ <header class="topbar">
+  <div class="brand top-mobile-brand">
+   <div class="cat-logo">
+    <svg viewBox="0 0 32 32" fill="white">
+     <path d="M5 13 4 3l9 6a14 14 0 0 1 6 0l9-6-1 10c2 3 3 6 2 10-2 6-7 8-13 8S4 29 3 23c-1-4 0-7 2-10Z"/>
+     <path d="M10 18h3m6 0h3" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+     <path d="M14 23q2 2 4 0" stroke="#000" fill="none" stroke-width="1.8"/>
+    </svg>
+   </div>
+   Kytro<span>HQ</span>
+  </div>
+  <h2>Discover</h2>
+  <div class="top-right">
+   <div class="wallet-pill">💎 <strong id="topPoints">0</strong> Points</div>
+   <div class="avatar" id="topAvatar">K</div>
+  </div>
+ </header>
 
-<header class="topbar">
-<h2>ReelEarn</h2>
-<div class="wallet">
-💎 <strong id="topPoints">0</strong> Points
-</div>
-</header>
+ <div class="content">
 
-<div id="home" class="section active">
-<div class="content">
+ <!-- HOME -->
+ <section class="page active" id="home">
+  <div class="feed-layout">
+   <div class="feed" id="feed">
+    <video id="reelVideo" class="reel-video" playsinline loop></video>
+    <div class="reel-gradient"></div>
 
-<div class="feed" id="feed">
+    <div class="reel-top">
+     <span class="reel-tag">✦ KYTROHQ REELS</span>
+     <button class="icon-btn" onclick="toggleSound()" id="soundBtn">🔇</button>
+    </div>
 
-<video id="video" class="video"
-autoplay muted loop playsinline
-poster="">
-<source src="https://videos.pexels.com/video-files/3129671/3129671-hd_1080_1920_25fps.mp4" type="video/mp4">
-</video>
+    <div class="reel-bottom">
+     <div class="creator-row">
+      <div class="avatar" id="creatorAvatar">K</div>
+      <div style="flex:1">
+       <div class="creator-name" id="creatorName">@creator</div>
+       <div class="creator-sub">KytroHQ Creator</div>
+      </div>
+      <button class="follow-btn" id="followBtn" onclick="toggleFollow()">Follow</button>
+     </div>
+     <div class="reel-title" id="reelTitle">Welcome to KytroHQ</div>
+     <div class="reel-caption" id="reelCaption">Discover amazing content.</div>
+     <div class="watch-meter">
+      <span>⏱ Watched: <b id="watchTime">0:00</b></span>
+      <span style="float:right">🏆 <b id="completionStatus">Watch full video</b></span>
+      <div class="meter-line"><div class="meter-fill" id="meterFill"></div></div>
+      <div class="earn-hint">💜 Complete the video to earn +1 point</div>
+     </div>
+    </div>
 
-<div class="video-overlay"></div>
+    <div class="reel-actions">
+     <button class="action" onclick="likeReel()" id="likeButton">
+      <span class="action-icon">♡</span><span id="likeCount">0</span>
+     </button>
+     <button class="action" onclick="openComments()">
+      <span class="action-icon">◯</span><span id="commentCount">0</span>
+     </button>
+     <button class="action" onclick="shareReel()">
+      <span class="action-icon">➤</span><span>Share</span>
+     </button>
+     <button class="action" onclick="nextReel()">
+      <span class="action-icon">↓</span><span>Next</span>
+     </button>
+    </div>
+   </div>
 
-<div class="feed-header">
-<div class="feed-label">▶ REELS · WATCH & EARN</div>
-<button class="sound" onclick="toggleSound()" id="soundBtn">🔇</button>
-</div>
+   <aside class="feed-aside">
+    <div class="card">
+     <h3>💎 Your Wallet</h3>
+     <div class="balance-number" id="sidePoints">0</div>
+     <div class="balance-label">Available Kytro points</div>
+     <div class="divider"></div>
+     <div class="stat-row"><span>Completed views</span><b id="completedViews">0</b></div>
+     <div class="stat-row"><span>Watch time</span><b id="sideWatchTime">0 min</b></div>
+     <button class="primary" style="width:100%;margin-top:12px" onclick="navigate('wallet')">View Wallet →</button>
+    </div>
+    <div class="card">
+     <h3>⚡ How to earn</h3>
+     <div class="how-row"><span>🎥</span> Watch a complete reel</div>
+     <div class="how-row"><span>💎</span> Earn 1 point</div>
+     <div class="how-row"><span>🎬</span> Publish your own content</div>
+     <div class="how-row"><span>🚀</span> Grow on KytroHQ</div>
+    </div>
+    <div class="card">
+     <h3>✨ KytroHQ</h3>
+     <p class="small">Watch. Create. Connect. Your content journey starts here.</p>
+    </div>
+   </aside>
+  </div>
+ </section>
 
-<div class="video-info">
-<div class="creator">
-<div class="avatar">C</div>
-<div>
-<strong id="creator">@culture_daily</strong>
-<div style="font-size:11px;color:#ddd">Original Creator</div>
-</div>
-<button class="follow" id="followBtn" onclick="followUser()">Follow</button>
-</div>
+ <!-- WALLET -->
+ <section class="page" id="wallet">
+  <h1 class="page-title">My Wallet 💎</h1>
+  <p class="page-subtitle">Track your earnings and watch activity.</p>
+  <div class="wallet-hero">
+   <div style="font-size:13px">Total Available Points</div>
+   <div class="balance-number" id="walletBalance">0</div>
+   <div style="font-size:12px">Keep watching and earning with KytroHQ.</div>
+  </div>
+  <div class="grid-stats">
+   <div class="grid-stat"><span>Completed views</span><strong id="walletViews">0</strong></div>
+   <div class="grid-stat"><span>Watch time</span><strong id="walletTime">0m</strong></div>
+   <div class="grid-stat"><span>Videos published</span><strong id="walletUploads">0</strong></div>
+  </div>
+  <div class="card" style="margin-top:20px">
+   <h3>Point System</h3>
+   <p class="small">1 point is awarded for each eligible full video completion. Each account can earn only once per video. Points are demo credits and have no cash value in this frontend version.</p>
+  </div>
+ </section>
 
-<p class="caption" id="caption">
-Discover something amazing today! ✨
-#trending #reels #entertainment
-</p>
+ <!-- CREATOR STUDIO -->
+ <section class="page" id="creator">
+  <h1 class="page-title">Creator Studio 🎬</h1>
+  <p class="page-subtitle">Upload your videos and share them with the KytroHQ community.</p>
 
-<div class="watch-status">
-<span>⏱</span>
-<span>Watching: <b id="watchTime">0s</b></span>
-<span>+<b id="earned">0</b> points</span>
-</div>
-<div class="earning-bar">
-<div class="earning-progress" id="progress"></div>
-</div>
-</div>
+  <div class="upload-box">
+   <h3>Publish a new reel</h3>
+   <div class="upload-grid">
+    <div>
+     <div class="field">
+      <label>Video title</label>
+      <input id="uploadTitle" maxlength="90" placeholder="Give your reel a title...">
+     </div>
+     <div class="field">
+      <label>Caption / Description</label>
+      <textarea id="uploadCaption" rows="4" maxlength="500" placeholder="Write something about your video..."></textarea>
+     </div>
+     <button class="primary" onclick="publishVideo()" id="publishBtn">🚀 Publish Reel</button>
+    </div>
+    <div>
+     <label>Choose video (MP4 / WebM)</label>
+     <label for="videoFile" class="file-drop">
+      <div style="text-align:center">
+       <span>📤</span>
+       <p>Click to upload your video</p>
+       <p>Maximum recommended size: 25 MB</p>
+      </div>
+     </label>
+     <input type="file" id="videoFile" accept="video/mp4,video/webm,video/ogg">
+     <video id="uploadPreview" class="preview-video hidden" controls></video>
+     <p class="small" id="fileName" style="margin-top:8px"></p>
+    </div>
+   </div>
+  </div>
 
-<div class="actions">
-<button class="action" onclick="likeVideo(this)">
-<span class="action-icon">♡</span><span id="likes">12.5K</span>
-</button>
-<button class="action" onclick="commentVideo()">
-<span class="action-icon">◯</span><span>Comment</span>
-</button>
-<button class="action" onclick="shareVideo()">
-<span class="action-icon">➤</span><span>Share</span>
-</button>
-<button class="action" onclick="nextVideo()">
-<span class="action-icon">↓</span><span>Next</span>
-</button>
-</div>
-</div>
+  <h3 style="margin-bottom:15px">Your Published Reels</h3>
+  <div class="creator-list" id="myVideos"></div>
+ </section>
 
-<div class="side-panel">
-<div class="panel-card">
-<h3>💎 Your Earnings</h3>
-<div style="font-size:30px;font-weight:900" id="sidePoints">0</div>
-<p style="color:var(--muted);font-size:12px;margin-top:5px">Total available points</p>
-<hr style="border-color:var(--border);margin:18px 0">
-<div class="stat"><span>Watch time</span><strong id="totalTime">0 min</strong></div>
-<div class="stat"><span>Today's points</span><strong id="todayPoints">0</strong></div>
-<button class="primary" onclick="showSection('rewards')">Redeem Rewards</button>
-</div>
+ <!-- ACTIVITY -->
+ <section class="page" id="history">
+  <h1 class="page-title">Activity History ◷</h1>
+  <p class="page-subtitle">Your recent KytroHQ activity.</p>
+  <div class="card" id="activityList"></div>
+ </section>
 
-<div class="panel-card">
-<h3>⚡ How to earn</h3>
-<p style="font-size:13px;color:var(--muted);line-height:1.8">
-1. Watch videos.<br>
-2. Earn points every second.<br>
-3. Collect points in your wallet.<br>
-4. Redeem available rewards.
-</p>
-</div>
-</div>
-</div>
-</div>
+ <!-- ADMIN -->
+ <section class="page" id="admin">
+  <h1 class="page-title">Admin Dashboard ⚙️</h1>
+  <p class="page-subtitle">KytroHQ platform overview.</p>
+  <div class="admin-grid">
+   <div class="admin-box"><span>Registered Users</span><strong id="adminUsers">0</strong></div>
+   <div class="admin-box"><span>Published Videos</span><strong id="adminVideos">0</strong></div>
+   <div class="admin-box"><span>Total Points</span><strong id="adminPoints">0</strong></div>
+  </div>
 
-<!-- WALLET -->
-<section id="wallet" class="section">
-<h1 class="section-title">My Wallet 💎</h1>
+  <h3 style="margin:25px 0 12px">Registered Users</h3>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>User ID</th><th>Name</th><th>Email</th><th>Points</th><th>Role</th></tr></thead>
+    <tbody id="userTable"></tbody>
+   </table>
+  </div>
 
-<div class="balance-card">
-<p>Available Balance</p>
-<h1><span id="walletPoints">0</span> Points</h1>
-<p>Keep watching and collecting rewards!</p>
-</div>
+  <h3 style="margin:25px 0 12px">All Published Videos</h3>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Video ID</th><th>Title</th><th>Creator</th><th>Views</th><th>Action</th></tr></thead>
+    <tbody id="videoTable"></tbody>
+   </table>
+  </div>
+  <p class="small">This local demo dashboard is not a secure owner-only administration system.</p>
+ </section>
 
-<div class="panel-card">
-<h3>Account Statistics</h3>
-<div class="stat"><span>Total watch time</span><strong id="walletTime">0 minutes</strong></div>
-<div class="stat"><span>Points earned</span><strong id="walletEarned">0</strong></div>
-<div class="stat"><span>Points redeemed</span><strong id="redeemed">0</strong></div>
-</div>
-
-<button class="primary" onclick="showSection('rewards')">Explore Rewards</button>
-</section>
-
-<!-- REWARDS -->
-<section id="rewards" class="section">
-<h1 class="section-title">Redeem Rewards 🎁</h1>
-
-<div class="balance-card">
-<p>Your Available Points</p>
-<h1 id="rewardBalance">0</h1>
-<p>Choose your favorite reward.</p>
-</div>
-
-<div class="reward-grid">
-
-<div class="reward">
-<div class="emoji">🎟️</div>
-<h3>₹10 Voucher</h3>
-<p>Redeem 1,000 points</p>
-<button onclick="redeem(1000,'₹10 Voucher')">Redeem</button>
-</div>
-
-<div class="reward">
-<div class="emoji">🎁</div>
-<h3>₹25 Voucher</h3>
-<p>Redeem 2,500 points</p>
-<button onclick="redeem(2500,'₹25 Voucher')">Redeem</button>
-</div>
-
-<div class="reward">
-<div class="emoji">💳</div>
-<h3>₹50 Voucher</h3>
-<p>Redeem 5,000 points</p>
-<button onclick="redeem(5000,'₹50 Voucher')">Redeem</button>
-</div>
-
-<div class="reward">
-<div class="emoji">👑</div>
-<h3>Premium Reward</h3>
-<p>Redeem 10,000 points</p>
-<button onclick="redeem(10000,'Premium Reward')">Redeem</button>
-</div>
-
-</div>
-
-<p style="color:var(--muted);font-size:12px;margin-top:20px">
-Demo rewards only. Real payouts require a verified backend and reward provider.
-</p>
-</section>
-
-<!-- HISTORY -->
-<section id="history" class="section">
-<h1 class="section-title">Activity History ◷</h1>
-<div class="history" id="historyList">
-<p style="color:var(--muted)">No activity yet.</p>
-</div>
-</section>
-
+ </div>
 </main>
 
 <nav class="mobile-nav">
-<button onclick="showSection('home')">⌂<small>Home</small></button>
-<button onclick="showSection('wallet')">◈<small>Wallet</small></button>
-<button onclick="showSection('rewards')">🎁<small>Rewards</small></button>
-<button onclick="showSection('history')">◷<small>History</small></button>
+ <button class="active" data-page="home" onclick="navigate('home')">⌂<small>Home</small></button>
+ <button data-page="wallet" onclick="navigate('wallet')">💎<small>Wallet</small></button>
+ <button data-page="creator" onclick="navigate('creator')">🎬<small>Create</small></button>
+ <button data-page="history" onclick="navigate('history')">◷<small>Activity</small></button>
+ <button id="mobileAdmin" class="hidden" data-page="admin" onclick="navigate('admin')">⚙️<small>Admin</small></button>
 </nav>
+</div>
 
-<div class="toast" id="toast"></div>
+<div id="toast"></div>
+
+<!-- COMMENTS MODAL -->
+<div id="commentModal" class="hidden" style="position:fixed;inset:0;background:#000b;z-index:60;display:grid;place-items:center;padding:15px">
+ <div class="card" style="width:min(420px,100%);max-height:80vh;overflow:auto">
+  <div style="display:flex;justify-content:space-between;margin-bottom:18px">
+   <h3>Comments</h3>
+   <button class="secondary" onclick="closeComments()">✕</button>
+  </div>
+  <div id="commentsList"></div>
+  <div class="divider"></div>
+  <input id="commentInput" placeholder="Add a comment...">
+  <button class="primary" style="width:100%;margin-top:10px" onclick="sendComment()">Post Comment</button>
+ </div>
 </div>
 
 <script>
-const $ = id => document.getElementById(id);
+/* ======================================
+   KYTROHQ - FRONTEND DEMO APPLICATION
+====================================== */
 
-let points = Number(localStorage.getItem("reel_points")) || 0;
-let totalSeconds = Number(localStorage.getItem("reel_time")) || 0;
-let redeemedPoints = Number(localStorage.getItem("reel_redeemed")) || 0;
+const $=id=>document.getElementById(id);
+const DB_KEY="kytrohq_database_v1";
+const SESSION_KEY="kytrohq_session_v1";
 
-let sessionSeconds = 0;
-let currentVideo = 0;
-let isMuted = true;
-let following = false;
-let history = JSON.parse(localStorage.getItem("reel_history") || "[]");
+let db=JSON.parse(localStorage.getItem(DB_KEY)||"null")||{
+ users:[],
+ videos:[],
+ comments:{},
+ likes:{},
+ activity:[],
+ follows:{}
+};
 
-const videos = [
-{
-url:"https://videos.pexels.com/video-files/3129671/3129671-hd_1080_1920_25fps.mp4",
-creator:"@culture_daily",
-caption:"Discover something amazing today! ✨ #trending #reels",
-likes:"12.5K"
-},
-{
-url:"https://videos.pexels.com/video-files/3195394/3195394-hd_1080_1920_25fps.mp4",
-creator:"@travel_world",
-caption:"Explore beautiful places around the world 🌍 #travel",
-likes:"8.2K"
-},
-{
-url:"https://videos.pexels.com/video-files/3045163/3045163-hd_1080_1920_25fps.mp4",
-creator:"@daily_vibes",
-caption:"Enjoy the little things in life ❤️ #lifestyle",
-likes:"15.1K"
-}
+let currentUser=null;
+let authMode="login";
+let currentIndex=0;
+let muted=true;
+let activeFile=null;
+let uploadPreviewURL=null;
+let watchStart=0;
+let watchInterval=null;
+let currentWatchSeconds=0;
+let completedCurrent=false;
+let lastTick=0;
+let touchY=0;
+
+const seedVideos=[
+ {
+ id:"seed_1",
+ title:"Discover Beautiful Nature 🌿",
+ caption:"A little escape into the beauty of nature. #nature #reels",
+ creator:"KytroHQ",
+ creatorId:"official",
+ url:"https://videos.pexels.com/video-files/3129671/3129671-hd_1080_1920_25fps.mp4",
+ duration:15,
+ likes:0,
+ demo:true
+ },
+ {
+ id:"seed_2",
+ title:"Explore the World 🌍",
+ caption:"Every journey begins with a single step. #travel",
+ creator:"KytroHQ",
+ creatorId:"official",
+ url:"https://videos.pexels.com/video-files/3195394/3195394-hd_1080_1920_25fps.mp4",
+ duration:15,
+ likes:0,
+ demo:true
+ },
+ {
+ id:"seed_3",
+ title:"Daily Inspiration ✨",
+ caption:"Make today count. Keep creating! #inspiration",
+ creator:"KytroHQ",
+ creatorId:"official",
+ url:"https://videos.pexels.com/video-files/3045163/3045163-hd_1080_1920_25fps.mp4",
+ duration:15,
+ likes:0,
+ demo:true
+ }
 ];
 
-function save(){
-localStorage.setItem("reel_points",points);
-localStorage.setItem("reel_time",totalSeconds);
-localStorage.setItem("reel_redeemed",redeemedPoints);
-localStorage.setItem("reel_history",JSON.stringify(history));
+function saveDB(){
+ localStorage.setItem(DB_KEY,JSON.stringify(db));
 }
 
-function updateUI(){
-$("topPoints").textContent=points.toLocaleString();
-$("sidePoints").textContent=points.toLocaleString();
-$("walletPoints").textContent=points.toLocaleString();
-$("rewardBalance").textContent=points.toLocaleString();
-$("walletEarned").textContent=points.toLocaleString();
-$("redeemed").textContent=redeemedPoints.toLocaleString();
-
-let mins=Math.floor(totalSeconds/60);
-$("totalTime").textContent=mins+" min";
-$("walletTime").textContent=mins+" minutes";
-$("todayPoints").textContent=points.toLocaleString();
-
-$("watchTime").textContent=sessionSeconds+"s";
-$("earned").textContent=sessionSeconds;
-$("progress").style.width=(sessionSeconds%10)*10+"%";
+function toast(msg){
+ const el=$("toast");
+ el.textContent=msg;
+ el.style.display="block";
+ clearTimeout(window.toastTimeout);
+ window.toastTimeout=setTimeout(()=>el.style.display="none",2800);
 }
 
-function addHistory(message){
-history.unshift({
-message,
-date:new Date().toLocaleString()
+function id(prefix){
+ return prefix+"_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7);
+}
+
+/* AUTHENTICATION */
+
+function setAuthMode(mode){
+ authMode=mode;
+ $("loginTab").classList.toggle("active",mode==="login");
+ $("signupTab").classList.toggle("active",mode==="signup");
+ $("nameField").style.display=mode==="signup"?"block":"none";
+ $("authTitle").textContent=mode==="login"?"Welcome to KytroHQ":"Create your account";
+ $("authDescription").textContent=mode==="login"?"Continue your creator journey.":"Join the KytroHQ community.";
+ $("authSubmit").textContent=mode==="login"?"Login to KytroHQ →":"Create Account →";
+ $("authError").textContent="";
+}
+
+$("authForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const email=$("authEmail").value.trim().toLowerCase();
+ const password=$("authPassword").value;
+ const name=$("authName").value.trim();
+
+ if(authMode==="signup"){
+  if(!name)return authError("Please enter your name.");
+  if(db.users.some(u=>u.email===email))return authError("This email is already registered.");
+
+  const user={
+   id:id("KYT"),
+   name,email,
+   password,
+   points:0,
+   watchTime:0,
+   completed:[],
+   createdAt:new Date().toISOString(),
+   role:"user"
+  };
+
+  db.users.push(user);
+  db.activity.unshift({
+   userId:user.id,
+   text:"Created a KytroHQ account",
+   date:new Date().toISOString()
+  });
+  saveDB();
+  loginUser(user);
+ }else{
+  const user=db.users.find(u=>u.email===email&&u.password===password);
+  if(!user)return authError("Incorrect email or password.");
+  loginUser(user);
+ }
 });
-history=history.slice(0,30);
-save();
-renderHistory();
+
+function authError(message){
+ $("authError").textContent=message;
 }
 
-function renderHistory(){
-$("historyList").innerHTML=history.length?
-history.map(item=>`
-<div class="history-row">
-<div>${escapeHTML(item.message)}<br>
-<small style="color:#9299aa">${escapeHTML(item.date)}</small>
-</div>
-<span style="color:#a78bfa">✓</span>
-</div>
-`).join(""):'<p style="color:var(--muted)">No activity yet.</p>';
+function loginUser(user){
+ currentUser=user;
+ localStorage.setItem(SESSION_KEY,user.id);
+ $("auth").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ initializeApp();
 }
 
-function escapeHTML(str){
-return String(str).replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;',
-'"':'&quot;',"'":'&#39;'
-}[c]));
+function logout(){
+ stopWatch();
+ currentUser=null;
+ localStorage.removeItem(SESSION_KEY);
+ $("app").classList.add("hidden");
+ $("auth").classList.remove("hidden");
+ $("authForm").reset();
+ setAuthMode("login");
 }
 
-// Demo earning: 1 point per eligible second.
-setInterval(()=>{
-const video=$("video");
-
-if(!$("home").classList.contains("active") ||
-document.hidden || video.paused || video.ended){
-return;
+function restoreSession(){
+ const session=localStorage.getItem(SESSION_KEY);
+ if(!session)return;
+ const user=db.users.find(u=>u.id===session);
+ if(user){
+  currentUser=user;
+  $("auth").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  initializeApp();
+ }
 }
 
-sessionSeconds++;
-totalSeconds++;
-points++;
+/* INITIALIZATION */
 
-if(sessionSeconds%10===0){
-addHistory("+10 points earned from watching");
+function initializeApp(){
+ refreshUser();
+ renderAll();
+
+ const isAdmin=currentUser.role==="admin";
+ $("adminNav").classList.toggle("hidden",!isAdmin);
+ $("mobileAdmin").classList.toggle("hidden",!isAdmin);
+
+ navigate("home");
+ loadReel(0);
 }
 
-save();
-updateUI();
-},1000);
-
-function showSection(name,element){
-document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
-$(name).classList.add("active");
-
-document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
-if(element)element.classList.add("active");
-
-if(name==="home"){
-$("video").play().catch(()=>{});
-}else{
-$("video").pause();
+function refreshUser(){
+ currentUser=db.users.find(u=>u.id===currentUser.id);
 }
+
+function navigate(page){
+ if(page==="admin"&&currentUser.role!=="admin")return;
+
+ stopWatch();
+
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(page).classList.add("active");
+
+ document.querySelectorAll("[data-page]").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===page);
+ });
+
+ if(page==="home"){
+  $("reelVideo").play().catch(()=>{});
+  startWatch();
+ }else{
+  $("reelVideo").pause();
+ }
+ if(page==="wallet")renderWallet();
+ if(page==="creator")renderMyVideos();
+ if(page==="history")renderActivity();
+ if(page==="admin")renderAdmin();
 }
+
+/* DATA AND WALLET */
+
+function getVideos(){
+ return [...seedVideos,...db.videos];
+}
+
+function renderAll(){
+ if(!currentUser)return;
+ refreshUser();
+
+ const u=currentUser;
+ $("topPoints").textContent=u.points.toLocaleString();
+ $("sidePoints").textContent=u.points.toLocaleString();
+ $("sideName").textContent=u.name;
+ $("sideID").textContent="ID: "+u.id;
+ $("sideAvatar").textContent=u.name[0].toUpperCase();
+ $("topAvatar").textContent=u.name[0].toUpperCase();
+ $("completedViews").textContent=u.completed.length;
+ $("sideWatchTime").textContent=Math.floor(u.watchTime/60)+" min";
+ renderWallet();
+}
+
+function renderWallet(){
+ if(!currentUser)return;
+ $("walletBalance").textContent=currentUser.points.toLocaleString();
+ $("walletViews").textContent=currentUser.completed.length;
+ $("walletTime").textContent=Math.floor(currentUser.watchTime/60)+"m";
+ $("walletUploads").textContent=db.videos.filter(v=>v.creatorId===currentUser.id).length;
+}
+
+/* REEL PLAYER */
+
+function loadReel(index){
+ stopWatch();
+
+ const videos=getVideos();
+ if(!videos.length)return;
+
+ currentIndex=(index+videos.length)%videos.length;
+ const v=videos[currentIndex];
+ const player=$("reelVideo");
+
+ player.pause();
+ player.src=v.url;
+ player.muted=muted;
+ player.loop=true;
+ player.load();
+
+ $("creatorName").textContent="@"+v.creator.replace(/^@/,"");
+ $("creatorAvatar").textContent=v.creator[0].toUpperCase();
+ $("reelTitle").textContent=v.title;
+ $("reelCaption").textContent=v.caption||"";
+ $("likeCount").textContent=(v.likes||0).toLocaleString();
+
+ const key=v.id+"_"+currentUser.id;
+ const liked=!!db.likes[key];
+
+ $("likeButton").classList.toggle("liked",liked);
+ $("likeButton").querySelector(".action-icon").textContent=liked?"♥":"♡";
+
+ $("commentCount").textContent=(db.comments[v.id]||[]).length;
+ $("completionStatus").textContent=currentUser.completed.includes(v.id)?"✓ Earned":"Watch full video";
+
+ $("followBtn").style.display=v.creatorId==="official"||v.creatorId===currentUser.id?"none":"block";
+ $("followBtn").textContent=db.follows[currentUser.id+"_"+v.creatorId]?"Following":"Follow";
+
+ $("watchTime").textContent="0:00";
+ $("meterFill").style.width="0%";
+
+ player.play().then(()=>{
+  if($("home").classList.contains("active"))startWatch();
+ }).catch(()=>{
+  toast("Tap the video to start playback.");
+ });
+
+ renderAll();
+}
+
+function nextReel(){
+ loadReel(currentIndex+1);
+}
+
+function previousReel(){
+ loadReel(currentIndex-1);
+}
+
+/* FULL VIEW REWARD LOGIC */
+
+function startWatch(){
+ stopWatch();
+
+ const video=$("reelVideo");
+ if(!$("home").classList.contains("active"))return;
+
+ if(currentUser.completed.includes(getVideos()[currentIndex].id)){
+  return;
+ }
+
+ currentWatchSeconds=0;
+ completedCurrent=false;
+ watchStart=Date.now();
+ lastTick=Date.now();
+
+ watchInterval=setInterval(()=>{
+  if(document.hidden||video.paused||video.seeking)return;
+
+  const now=Date.now();
+  const delta=(now-lastTick)/1000;
+  lastTick=now;
+
+  if(delta>2.5)return;
+
+  currentWatchSeconds+=delta;
+  currentUser.watchTime+=delta;
+
+  const duration=video.duration;
+  const current=video.currentTime;
+
+  $("watchTime").textContent=formatTime(current);
+  $("meterFill").style.width=(duration&&isFinite(duration)?Math.min(100,current/duration*100):0)+"%";
+
+  if(duration&&isFinite(duration)&&current>=duration-0.3&&currentWatchSeconds>=duration*0.90&&!completedCurrent){
+   completeVideo();
+  }
+
+  if(!duration&&video.ended&&!completedCurrent){
+   completeVideo();
+  }
+ },250);
+}
+
+function stopWatch(){
+ if(watchInterval){
+  clearInterval(watchInterval);
+  watchInterval=null;
+ }
+}
+
+function completeVideo(){
+ if(completedCurrent)return;
+ const video=getVideos()[currentIndex];
+ if(!video)return;
+
+ if(currentUser.completed.includes(video.id)){
+  completedCurrent=true;
+  return;
+ }
+
+ completedCurrent=true;
+ currentUser.completed.push(video.id);
+ currentUser.points+=1;
+
+ db.activity.unshift({
+  userId:currentUser.id,
+  text:"Earned +1 point for completing: "+video.title,
+  date:new Date().toISOString()
+ });
+
+ saveDB();
+ saveAndRefresh();
+
+ $("completionStatus").textContent="✓ +1 POINT";
+ toast("🎉 Full video completed! +1 Kytro point");
+
+ floatEmoji("💎");
+ stopWatch();
+}
+
+function saveAndRefresh(){
+ saveDB();
+ renderAll();
+}
+
+/* VIDEO EVENTS */
+
+$("reelVideo").addEventListener("ended",()=>{
+ if(!completedCurrent)completeVideo();
+});
+
+$("reelVideo").addEventListener("play",()=>{
+ if($("home").classList.contains("active"))startWatch();
+});
+
+$("reelVideo").addEventListener("pause",stopWatch);
 
 function toggleSound(){
-isMuted=!isMuted;
-$("video").muted=isMuted;
-$("soundBtn").textContent=isMuted?"🔇":"🔊";
+ muted=!muted;
+ $("reelVideo").muted=muted;
+ $("soundBtn").textContent=muted?"🔇":"🔊";
 }
 
-function nextVideo(){
-currentVideo=(currentVideo+1)%videos.length;
-let v=videos[currentVideo];
-
-$("video").src=v.url;
-$("creator").textContent=v.creator;
-$("caption").textContent=v.caption;
-$("likes").textContent=v.likes;
-$("video").load();
-$("video").muted=isMuted;
-$("video").play().catch(()=>{});
-
-sessionSeconds=0;
-updateUI();
+function formatTime(sec){
+ sec=Math.floor(sec||0);
+ return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");
 }
 
-function likeVideo(btn){
-btn.classList.toggle("active");
-let icon=btn.querySelector(".action-icon");
-icon.textContent=btn.classList.contains("active")?"♥":"♡";
+/* LIKES */
+
+function likeReel(){
+ const v=getVideos()[currentIndex];
+ const key=v.id+"_"+currentUser.id;
+
+ if(db.likes[key]){
+  delete db.likes[key];
+  v.likes=Math.max(0,(v.likes||0)-1);
+ }else{
+  db.likes[key]=true;
+  v.likes=(v.likes||0)+1;
+  floatEmoji("❤️");
+ }
+
+ saveDB();
+ $("likeCount").textContent=v.likes;
+ $("likeButton").classList.toggle("liked",!!db.likes[key]);
+ $("likeButton").querySelector(".action-icon").textContent=db.likes[key]?"♥":"♡";
 }
 
-function followUser(){
-following=!following;
-$("followBtn").textContent=following?"Following":"Follow";
+/* FOLLOW */
+
+function toggleFollow(){
+ const v=getVideos()[currentIndex];
+ const key=currentUser.id+"_"+v.creatorId;
+ if(db.follows[key])delete db.follows[key];
+ else db.follows[key]=true;
+ $("followBtn").textContent=db.follows[key]?"Following":"Follow";
+ saveDB();
 }
 
-function commentVideo(){
-let comment=prompt("Write your comment:");
-if(comment && comment.trim()){
-notify("Comment added (demo).");
-}
+/* COMMENTS */
+
+function openComments(){
+ $("commentModal").classList.remove("hidden");
+ renderComments();
 }
 
-async function shareVideo(){
-try{
-await navigator.clipboard.writeText(location.href);
-notify("Link copied!");
-}catch(e){
-notify("Share this page using your browser.");
-}
+function closeComments(){
+ $("commentModal").classList.add("hidden");
 }
 
-function redeem(cost,name){
-if(points<cost){
-notify("Not enough points! Keep watching.");
-return;
+function renderComments(){
+ const v=getVideos()[currentIndex];
+ const comments=db.comments[v.id]||[];
+
+ $("commentsList").innerHTML=comments.length?
+ comments.map(c=>`
+  <div class="comment-item">
+   <b>${escapeHTML(c.name)}</b>
+   <p style="margin-top:5px;color:#c7c7d0">${escapeHTML(c.text)}</p>
+  </div>
+ `).join(""):'<p class="small">No comments yet. Start the conversation!</p>';
 }
 
-if(!confirm("Redeem "+name+" for "+cost+" points?"))return;
+function sendComment(){
+ const text=$("commentInput").value.trim();
+ if(!text)return;
 
-points-=cost;
-redeemedPoints+=cost;
-addHistory("Redeemed "+name+" (-"+cost+" points)");
-save();
-updateUI();
-notify("Redemption recorded! Demo mode.");
+ const v=getVideos()[currentIndex];
+ if(!db.comments[v.id])db.comments[v.id]=[];
+
+ db.comments[v.id].push({
+  name:currentUser.name,
+  userId:currentUser.id,
+  text,
+  date:new Date().toISOString()
+ });
+
+ $("commentInput").value="";
+ saveDB();
+ $("commentCount").textContent=db.comments[v.id].length;
+ renderComments();
 }
 
-function notify(message){
-let toast=$("toast");
-toast.textContent=message;
-toast.style.display="block";
-clearTimeout(window.toastTimer);
-window.toastTimer=setTimeout(()=>{
-toast.style.display="none";
-},2500);
+/* SHARE */
+
+async function shareReel(){
+ const v=getVideos()[currentIndex];
+ const shareData={
+  title:v.title,
+  text:"Watch this reel on KytroHQ!",
+  url:location.href
+ };
+
+ try{
+  if(navigator.share)await navigator.share(shareData);
+  else{
+   await navigator.clipboard.writeText(location.href);
+   toast("Link copied!");
+  }
+ }catch(e){}
 }
 
-// Touch swipe navigation on mobile.
-let touchStart=0;
+/* FLOATING EMOJIS */
+
+function floatEmoji(emoji){
+ const el=document.createElement("div");
+ el.className="float-emoji";
+ el.textContent=emoji;
+ el.style.left=(Math.random()*60+20)+"%";
+ el.style.top="55%";
+ $("feed").appendChild(el);
+ setTimeout(()=>el.remove(),1100);
+}
+
+/* SWIPE GESTURES */
+
 $("feed").addEventListener("touchstart",e=>{
-touchStart=e.changedTouches[0].screenY;
+ touchY=e.touches[0].clientY;
 },{passive:true});
 
 $("feed").addEventListener("touchend",e=>{
-let diff=touchStart-e.changedTouches[0].screenY;
-if(Math.abs(diff)>65){
-if(diff>0)nextVideo();
-else{
-currentVideo=(currentVideo-1+videos.length)%videos.length;
-let v=videos[currentVideo];
-$("video").src=v.url;
-$("creator").textContent=v.creator;
-$("caption").textContent=v.caption;
-$("likes").textContent=v.likes;
-$("video").load();
-$("video").play().catch(()=>{});
-sessionSeconds=0;
-updateUI();
-}
-}
+ const diff=touchY-e.changedTouches[0].clientY;
+ if(Math.abs(diff)>65){
+  if(diff>0)nextReel();
+  else previousReel();
+ }
 },{passive:true});
 
-// Pause when browser tab is hidden.
-document.addEventListener("visibilitychange",()=>{
-if(document.hidden)$("video").pause();
-else if($("home").classList.contains("active")){
-$("video").play().catch(()=>{});
-}
+document.addEventListener("keydown",e=>{
+ if(!$("home").classList.contains("active"))return;
+ if(e.key==="ArrowDown")nextReel();
+ if(e.key==="ArrowUp")previousReel();
 });
 
-$("video").muted=true;
-$("video").play().catch(()=>{});
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){
+  $("reelVideo").pause();
+  stopWatch();
+ }
+});
 
-updateUI();
-renderHistory();
+/* CREATOR STUDIO */
+
+$("videoFile").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+
+ if(!file.type.startsWith("video/")){
+  toast("Please select a video file.");
+  return;
+ }
+
+ if(file.size>25*1024*1024){
+  toast("Video must be smaller than 25 MB.");
+  e.target.value="";
+  return;
+ }
+
+ activeFile=file;
+
+ if(uploadPreviewURL)URL.revokeObjectURL(uploadPreviewURL);
+ uploadPreviewURL=URL.createObjectURL(file);
+
+ $("uploadPreview").src=uploadPreviewURL;
+ $("uploadPreview").classList.remove("hidden");
+ $("fileName").textContent=file.name;
+});
+
+function publishVideo(){
+ const title=$("uploadTitle").value.trim();
+ const caption=$("uploadCaption").value.trim();
+
+ if(!title)return toast("Please enter a video title.");
+ if(!activeFile)return toast("Please upload a video first.");
+
+ $("publishBtn").disabled=true;
+ $("publishBtn").textContent="Publishing...";
+
+ const reader=new FileReader();
+
+ reader.onload=()=>{
+  const video={
+   id:id("VID"),
+   title,
+   caption,
+   creator:currentUser.name,
+   creatorId:currentUser.id,
+   url:reader.result,
+   likes:0,
+   uploadedAt:new Date().toISOString(),
+   demo:false
+  };
+
+  db.videos.unshift(video);
+
+  db.activity.unshift({
+   userId:currentUser.id,
+   text:"Published a new reel: "+title,
+   date:new Date().toISOString()
+  });
+
+  saveDB();
+
+  $("uploadTitle").value="";
+  $("uploadCaption").value="";
+  $("videoFile").value="";
+  $("fileName").textContent="";
+  $("uploadPreview").classList.add("hidden");
+  $("uploadPreview").removeAttribute("src");
+
+  activeFile=null;
+  if(uploadPreviewURL)URL.revokeObjectURL(uploadPreviewURL);
+  uploadPreviewURL=null;
+
+  $("publishBtn").disabled=false;
+  $("publishBtn").textContent="🚀 Publish Reel";
+
+  renderMyVideos();
+  renderWallet();
+  toast("🎬 Your reel has been published!");
+
+ };
+
+ reader.onerror=()=>{
+  $("publishBtn").disabled=false;
+  $("publishBtn").textContent="🚀 Publish Reel";
+  toast("Could not read this video.");
+ };
+
+ reader.readAsDataURL(activeFile);
+}
+
+function renderMyVideos(){
+ const videos=db.videos.filter(v=>v.creatorId===currentUser.id);
+
+ $("myVideos").innerHTML=videos.length?
+ videos.map(v=>`
+  <div class="creator-item">
+   <video src="${v.url}" muted playsinline preload="metadata"></video>
+   <div class="creator-item-info">
+    <b>${escapeHTML(v.title)}</b>
+    <p>${escapeHTML(v.caption||"No caption")}</p>
+    <p style="margin-top:9px">❤️ ${v.likes||0} likes</p>
+    <button class="secondary danger" style="margin-top:10px;width:100%;font-size:11px" onclick="deleteVideo('${v.id}')">Delete Reel</button>
+   </div>
+  </div>
+ `).join(""):'<p class="small">You have not published any videos yet.</p>';
+}
+
+function deleteVideo(videoId){
+ const v=db.videos.find(x=>x.id===videoId);
+ if(!v||v.creatorId!==currentUser.id)return;
+ if(!confirm("Delete this reel?"))return;
+
+ db.videos=db.videos.filter(x=>x.id!==videoId);
+ delete db.comments[videoId];
+
+ Object.keys(db.likes).forEach(k=>{
+  if(k.startsWith(videoId+"_"))delete db.likes[k];
+ });
+
+ saveDB();
+ renderMyVideos();
+ toast("Reel deleted.");
+}
+
+/* ACTIVITY */
+
+function renderActivity(){
+ const items=db.activity.filter(a=>a.userId===currentUser.id);
+
+ $("activityList").innerHTML=items.length?
+ items.slice(0,60).map(a=>`
+  <div class="comment-item">
+   <div style="display:flex;justify-content:space-between;gap:10px">
+    <span>${escapeHTML(a.text)}</span>
+    <span class="small">${new Date(a.date).toLocaleDateString()}</span>
+   </div>
+  </div>
+ `).join(""):'<p class="small">No activity recorded yet.</p>';
+}
+
+/* ADMIN DASHBOARD */
+
+function renderAdmin(){
+ if(currentUser.role!=="admin")return;
+
+ const users=db.users;
+ const videos=getVideos();
+ const totalPoints=users.reduce((s,u)=>s+u.points,0);
+
+ $("adminUsers").textContent=users.length;
+ $("adminVideos").textContent=videos.length;
+ $("adminPoints").textContent=totalPoints.toLocaleString();
+
+ $("userTable").innerHTML=users.map(u=>`
+  <tr>
+   <td>${escapeHTML(u.id)}</td>
+   <td>${escapeHTML(u.name)}</td>
+   <td>${escapeHTML(u.email)}</td>
+   <td>${u.points.toLocaleString()}</td>
+   <td><span class="badge">${u.role}</span></td>
+  </tr>
+ `).join("");
+
+ $("videoTable").innerHTML=videos.map(v=>`
+  <tr>
+   <td>${escapeHTML(v.id)}</td>
+   <td>${escapeHTML(v.title)}</td>
+   <td>${escapeHTML(v.creator)}</td>
+   <td>${users.filter(u=>u.completed.includes(v.id)).length}</td>
+   <td>${v.demo?"Official":'<button class="secondary danger" onclick="adminDeleteVideo(\\''+v.id+'\\')">Delete</button>'}</td>
+  </tr>
+ `).join("");
+}
+
+function adminDeleteVideo(videoId){
+ if(currentUser.role!=="admin")return;
+ if(!confirm("Remove this video?"))return;
+ db.videos=db.videos.filter(v=>v.id!==videoId);
+ saveDB();
+ renderAdmin();
+ toast("Video removed.");
+}
+
+/* SECURITY HELPERS */
+
+function escapeHTML(str){
+ return String(str).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+/* DEMO ADMIN BOOTSTRAP */
+
+function initializeDemoAdmin(){
+ const email="admin@kytrohq.com";
+ let admin=db.users.find(u=>u.email===email);
+
+ if(!admin){
+  db.users.push({
+   id:"KYT-ADMIN-001",
+   name:"KytroHQ Admin",
+   email,
+   password:"Kytro@123",
+   points:0,
+   watchTime:0,
+   completed:[],
+   createdAt:new Date().toISOString(),
+   role:"admin"
+  });
+  saveDB();
+ }
+}
+
+/* START */
+initializeDemoAdmin();
+restoreSession();
+
 </script>
 </body>
 </html>
