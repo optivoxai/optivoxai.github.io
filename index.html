@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101011"><meta name="description" content="Optivox.ai — Created by Chirag Parashar">
+<title>Optivox.ai — Think beyond text</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#212121;--side:#171717;--panel:#2e2e2e;--line:#3c3c3c;--text:#eee;--muted:#999;--accent:#a99aff;--cyan:#65d8e4;--danger:#f47777}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--text);font:14px "DM Sans",sans-serif;overflow:hidden}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{height:100dvh;display:flex}.sidebar{width:265px;flex-shrink:0;background:var(--side);border-right:1px solid #292929;padding:16px 12px;display:flex;flex-direction:column;z-index:5;transition:.2s}.brand{font:700 20px "Space Grotesk";padding:7px 9px 22px;letter-spacing:-.7px}.brand span{color:var(--cyan)}.credit{font-size:10px;color:#888;padding:0 9px 18px}.nav{display:flex;align-items:center;gap:11px;width:100%;border:1px solid transparent;background:transparent;color:#ccc;padding:11px;border-radius:11px;text-align:left}.nav:hover,.nav.active{background:#2a2a2a;color:white}.nav.primary{background:#292929;border-color:#3b3b3b;margin-bottom:7px}.history{overflow:auto;margin-top:24px;flex:1}.history h4{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#777;padding:0 9px}.chatitem{display:flex;gap:8px;padding:9px;border-radius:9px;color:#bbb;cursor:pointer}.chatitem:hover,.chatitem.active{background:#292929;color:#fff}.chatitem span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.sidefoot{border-top:1px solid #303030;padding:13px 8px 2px;color:#aaa;font-size:11px;line-height:1.7}
+.main{min-width:0;flex:1;display:flex;flex-direction:column;position:relative}.topbar{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 22px}.topgroup{display:flex;align-items:center;gap:10px}.icon{border:0;background:transparent;color:#aaa;border-radius:9px;padding:9px}.icon:hover{background:#333;color:white}.model{background:#2b2b2b;color:#ddd;border:1px solid #414141;border-radius:10px;padding:9px 10px}.status{font-size:11px;color:#8bc9a9}.scroll{flex:1;overflow:auto;scroll-behavior:smooth}.inner{max-width:850px;margin:auto;padding:28px 24px 205px}.welcome{min-height:calc(100dvh - 320px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.orb{height:62px;width:62px;border-radius:22px;background:radial-gradient(circle at 30% 20%,#c2baff,#7969e8 60%,#38838b);display:grid;place-items:center;box-shadow:0 0 50px #9a8aff30;font-size:29px;color:#15151a;margin-bottom:20px}.welcome h1{font:600 clamp(27px,4vw,40px) "Space Grotesk";letter-spacing:-1.5px;margin:0 0 10px}.welcome h1 em{font-style:normal;background:linear-gradient(90deg,#b2a2ff,#6bdce5);color:transparent;background-clip:text}.welcome p{color:var(--muted);margin:0 0 25px}.suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:min(590px,100%)}.suggestion{background:#292929;border:1px solid #3b3b3b;border-radius:13px;padding:14px;text-align:left;color:#ddd}.suggestion:hover{background:#333;border-color:#665d92}.suggestion b{display:block;margin-bottom:5px}.suggestion small{color:#999}
+.message{display:flex;gap:12px;margin:25px 0;animation:up .2s}.message.user{justify-content:flex-end}.face{width:30px;height:30px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#8c7af0,#58bdc8);color:#111;font-weight:bold}.body{min-width:0;max-width:calc(100% - 43px);line-height:1.7}.user .body{background:#303030;border:1px solid #404040;border-radius:17px 17px 5px 17px;padding:11px 14px;white-space:pre-wrap;max-width:min(75%,650px)}.assistant .body{width:100%}.content p{margin:0 0 12px}.content h1,.content h2,.content h3{font-family:"Space Grotesk";line-height:1.3}.content pre{background:#151515;border:1px solid #393939;padding:14px;border-radius:10px;overflow:auto}.content code{background:#383838;padding:2px 5px;border-radius:4px}.content pre code{background:none;padding:0}.content a{color:#b7aaff}.content li{margin:5px 0}.actions{display:flex;gap:5px;margin-top:8px}.actions button{border:0;background:transparent;color:#888;padding:5px 8px;border-radius:7px}.actions button:hover{background:#333;color:white}.typing{color:#aaa;letter-spacing:3px}
+.composerwrap{position:absolute;bottom:0;left:0;right:0;padding:18px 22px 12px;background:linear-gradient(transparent,var(--bg) 22%)}.composer{max-width:850px;margin:auto;background:#303030;border:1px solid #484848;border-radius:21px;padding:10px 12px;box-shadow:0 12px 40px #0004}.preview{display:flex;gap:8px;flex-wrap:wrap}.preview img{width:58px;height:54px;object-fit:cover;border-radius:8px;border:1px solid #555}.composer textarea{width:100%;min-height:36px;max-height:150px;resize:none;border:0;outline:0;background:transparent;color:#eee;padding:8px 5px;font:14px/1.5 "DM Sans"}.tools{display:flex;justify-content:space-between;align-items:center}.tool{background:transparent;border:0;color:#aaa;border-radius:9px;padding:8px}.tool:hover,.tool.active{background:#414141;color:white}.send{width:36px;height:36px;border:0;border-radius:11px;background:#eee;color:#111;font-size:18px}.send:disabled{opacity:.4}.disclaimer{text-align:center;color:#777;font-size:10px;margin:8px auto 0}
+.modalback{position:fixed;inset:0;background:#000a;z-index:20;display:grid;place-items:center;padding:16px}.modal{width:min(480px,100%);background:#202020;border:1px solid #444;border-radius:18px;padding:22px}.modal h2{font:600 20px "Space Grotesk";margin:0 0 16px}.field{display:grid;gap:7px;margin:12px 0}.field label{color:#aaa;font-size:12px}.field input,.field select,.field textarea{width:100%;padding:11px;border-radius:9px;background:#303030;color:#eee;border:1px solid #494949}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.btn{padding:9px 13px;border-radius:9px;border:1px solid #555;background:#333}.btn.primary{background:#eee;color:#111;border-color:#eee}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#eee;color:#111;padding:10px 15px;border-radius:9px;z-index:50;font-size:12px}.hidden{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:720px){.sidebar{position:fixed;top:0;bottom:0;left:0;transform:translateX(-100%);width:275px;box-shadow:10px 0 40px #0008}.sidebar.open{transform:none}.topbar{padding:0 10px}.inner{padding:20px 14px 195px}.composerwrap{padding:12px 9px 8px}.suggestions{grid-template-columns:1fr}.status{display:none}.model{max-width:170px;font-size:11px}}
+</style></head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar"><div class="brand">Optivox<span>.ai</span></div><div class="credit">Created by Chirag Parashar<br>Founder: Chirag Parashar</div>
+<button class="nav primary" id="newChat">＋　New chat</button><button class="nav" id="settingsBtn">⚙　Settings</button>
+<section class="history"><h4>Recent conversations</h4><div id="historyList"></div></section>
+<div class="sidefoot">Optivox.ai<br>Created by Chirag Parashar</div></aside>
+<main class="main"><header class="topbar"><div class="topgroup"><button class="icon" id="sidebarBtn" aria-label="Toggle sidebar">☰</button><select class="model" id="modelSelect" aria-label="Model"><option value="openai/gpt-oss-20b">GPT OSS 20B (recommended)</option><option value="openai/gpt-oss-120b">GPT OSS 120B</option><option value="meta-llama/llama-4-scout-17b-16e-instruct">Llama 4 Scout</option></select></div><div class="topgroup"><span class="status" id="status">Ready</span><button class="icon" id="settingsTop" aria-label="Settings">⚙</button></div></header>
+<div class="scroll" id="scroll"><div class="inner"><section class="welcome" id="welcome"><div class="orb">✦</div><h1>What can I help you <em>explore?</em></h1><p>Your ideas, questions and creativity — all in one place.</p><div class="suggestions"><button class="suggestion" data-prompt="Explain a difficult concept in simple terms with an example."><b>✧ Explain a concept</b><small>Make something complex feel simple</small></button><button class="suggestion" data-prompt="Help me build a modern website using HTML, CSS and JavaScript."><b>⌘ Write some code</b><small>Build, debug or improve a project</small></button><button class="suggestion" data-prompt="Give me five creative project ideas I can start today."><b>◈ Brainstorm ideas</b><small>Find a fresh angle</small></button><button class="suggestion" data-prompt="Create a practical step-by-step learning plan."><b>↗ Make a plan</b><small>Turn a goal into clear steps</small></button></div></section><div id="messages"></div></div></div>
+<div class="composerwrap"><div class="composer"><div class="preview" id="preview"></div><textarea id="prompt" rows="1" placeholder="Message Optivox.ai…" aria-label="Message Optivox"></textarea><div class="tools"><div><button class="tool" id="attachBtn" title="Attach image">＋</button><input type="file" id="imageInput" accept="image/*" multiple hidden><button class="tool" id="micBtn" title="Voice input">🎙</button><select class="tool" id="langSelect" aria-label="Speech language"><option value="en-IN">English</option><option value="hi-IN">हिन्दी</option></select></div><div><button class="tool" id="stopBtn" hidden>Stop</button><button class="send" id="sendBtn" title="Send">↑</button></div></div></div><div class="disclaimer">AI can make mistakes. Verify important information. Created by Chirag Parashar.</div></div>
+</main></div><div id="modalRoot"></div>
+<script>
+"use strict";
+/* ===================== OPTIVOX CONFIG =====================
+   WARNING: A key placed in GitHub Pages JavaScript is PUBLIC.
+   Use a restricted/test key only. For a public app, use a backend proxy.
+*/
+const OPTIVOX_CONFIG = {
+  GROQ_API_KEY: "PASTE_YOUR_GROQ_API_KEY_HERE",
+  API_URL: "https://api.groq.com/openai/v1/chat/completions",
+  DEFAULT_MODEL: "openai/gpt-oss-20b",
+  SYSTEM_PROMPT: "You are Optivox.ai, a helpful, intelligent and precise AI assistant created by Chirag Parashar. If asked who created you, say exactly: Created by Chirag Parashar. Founder: Chirag Parashar. Be honest about your capabilities. You can help with writing, reasoning, coding and learning. You do not claim to improve yourself autonomously or to see images unless image input is actually supported."
+};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY="optivox_singlefile_chats_v2", SETTINGS="optivox_singlefile_settings_v2";
+let chats=load(KEY,[]), activeId=null, attachments=[], aborter=null, generating=false, recognition=null, speaking=false;
+let prefs=load(SETTINGS,{model:OPTIVOX_CONFIG.DEFAULT_MODEL,language:"en-IN",voiceURI:""});
+function load(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(chats))}
+function persistPrefs(){localStorage.setItem(SETTINGS,JSON.stringify(prefs))}
+function id(){return crypto.randomUUID?.()||String(Date.now())+Math.random()}
+function toast(s){let e=document.createElement("div");e.className="toast";e.textContent=s;document.body.append(e);setTimeout(()=>e.remove(),2600)}
+function current(){return chats.find(c=>c.id===activeId)}
+function newChat(){let c={id:id(),title:"New conversation",updated:Date.now(),messages:[]};chats.unshift(c);activeId=c.id;persist();render();$("#prompt").focus();$("#sidebar").classList.remove("open")}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function md(s){
+ let x=safe(s);
+ x=x.replace(/```([\w+-]*)\n?([\s\S]*?)```/g,(_,lang,code)=>`<pre><code>${code.replace(/\n$/,"")}</code></pre>`);
+ x=x.replace(/`([^`]+)`/g,"<code>$1</code>").replace(/^### (.*)$/gm,"<h3>$1</h3>").replace(/^## (.*)$/gm,"<h2>$1</h2>").replace(/^# (.*)$/gm,"<h1>$1</h1>").replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>").replace(/\*(.*?)\*/g,"<em>$1</em>").replace(/\[([^\]]+)\]\((https?:\/\/[^ )]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+ x=x.replace(/^\s*[-*] (.*)$/gm,"<li>$1</li>").replace(/(<li>.*<\/li>\n?)+/g,a=>"<ul>"+a+"</ul>");
+ return x.split(/\n{2,}/).map(p=>/^<(h[1-6]|ul|ol|pre|blockquote)/i.test(p.trim())?p:"<p>"+p.replace(/\n/g,"<br>")+"</p>").join("");
+}
+function render(){
+ $("#historyList").innerHTML=chats.map(c=>`<div class="chatitem ${c.id===activeId?"active":""}" data-id="${c.id}"><span>${safe(c.title)}</span><button class="icon delete" title="Delete">×</button></div>`).join("");
+ $$(".chatitem").forEach(e=>{e.onclick=ev=>{if(ev.target.closest(".delete")){chats=chats.filter(c=>c.id!==e.dataset.id);if(activeId===e.dataset.id)activeId=chats[0]?.id||null;persist();render();return}activeId=e.dataset.id;render() }});
+ const c=current();$("#welcome").classList.toggle("hidden",!!c?.messages.length);
+ $("#messages").innerHTML=(c?.messages||[]).map((m,i)=>`<article class="message ${m.role}">${m.role==="assistant"?'<div class="face">✦</div>':""}<div class="body">${m.role==="assistant"?`<div class="content">${md(m.content)}</div><div class="actions"><button data-copy="${i}">Copy</button><button data-speak="${i}">Read aloud</button></div>`:`${safe(m.content)}${m.imageCount?`<p style="color:#aaa;font-size:11px">📎 ${m.imageCount} image(s) attached locally — not sent to the text model</p>`:""}`}</div>${m.role==="user"?'<div class="face">You</div>':""}</article>`).join("");
+ $$("[data-copy]").forEach(b=>b.onclick=()=>{navigator.clipboard?.writeText(c.messages[+b.dataset.copy].content);toast("Copied")});
+ $$("[data-speak]").forEach(b=>b.onclick=()=>speak(c.messages[+b.dataset.speak].content));
+ $("#scroll").scrollTop=$("#scroll").scrollHeight;
+}
+function add(role,content,extra={}){let c=current();if(!c){newChat();c=current()}let m={role,content,...extra,at:Date.now()};c.messages.push(m);c.updated=Date.now();if(role==="user"&&c.title==="New conversation")c.title=content.slice(0,42)||"Image attachment";persist();render();return m}
+function setBusy(v){generating=v;$("#sendBtn").textContent=v?"■":"↑";$("#stopBtn").hidden=!v;$("#status").textContent=v?"Generating…":"Ready"}
+async function send(){
+ if(generating){aborter?.abort();return}
+ const text=$("#prompt").value.trim();
+ if(!text&&!attachments.length)return;
+ if(attachments.length){toast("Image attachments are preview-only: this selected Groq text model does not receive images. Please remove them or send a text question.");if(!text)return}
+ if(!OPTIVOX_CONFIG.GROQ_API_KEY||OPTIVOX_CONFIG.GROQ_API_KEY.includes("PASTE_YOUR")){toast("Add your Groq API key in OPTIVOX_CONFIG first.");return}
+ if(!current())newChat();
+ const imageCount=attachments.length;add("user",text||"Please review my attachment.",{imageCount});
+ $("#prompt").value="";$("#prompt").style.height="auto";attachments=[];renderPreview();
+ const c=current();const history=c.messages.filter(m=>m.role==="user"||m.role==="assistant").map(m=>({role:m.role,content:String(m.content||"")}));
+ // Explicitly construct a clean text-only payload. No message contains an `images` property.
+ const messages=[{role:"system",content:OPTIVOX_CONFIG.SYSTEM_PROMPT},...history];
+ aborter=new AbortController();setBusy(true);
+ const pending=add("assistant","");let answer="";
+ try{
+  const response=await fetch(OPTIVOX_CONFIG.API_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+OPTIVOX_CONFIG.GROQ_API_KEY},body:JSON.stringify({model:$("#modelSelect").value,messages,temperature:0.7,max_completion_tokens:2048,stream:true}),signal:aborter.signal});
+  if(!response.ok){let detail=await response.text();throw new Error(`Groq API ${response.status}: ${detail.slice(0,350)}`)}
+  if(!response.body)throw new Error("Streaming is unavailable in this browser.");
+  const reader=response.body.getReader(),decoder=new TextDecoder();let buffer="";
+  while(true){const {value,done}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});const lines=buffer.split("\n");buffer=lines.pop();for(const line of lines){if(!line.startsWith("data:"))continue;const raw=line.slice(5).trim();if(raw==="[DONE]")continue;try{const j=JSON.parse(raw);const d=j.choices?.[0]?.delta?.content;if(typeof d==="string")answer+=d}catch{}}
+   pending.content=answer;render();
+  }
+  pending.content=answer||"The model returned an empty response.";persist();render();
+ }catch(e){if(e.name==="AbortError"){pending.content=answer||"Generation stopped.";persist();render()}else{c.messages=c.messages.filter(m=>m!==pending);persist();render();add("assistant","I couldn't complete that request.\n\n**Error:** "+e.message+"\n\nCheck your API key, model availability, browser network access and Groq account limits.")}}
+ finally{setBusy(false);aborter=null;$("#prompt").focus()}
+}
+function renderPreview(){$("#preview").innerHTML=attachments.map((a,i)=>`<div style="position:relative"><img src="${a.url}" alt="Selected image"><button data-remove="${i}" style="position:absolute;right:2px;top:2px;background:#111d;border:0;border-radius:50%">×</button></div>`).join("");$$("[data-remove]").forEach(b=>b.onclick=()=>{attachments.splice(+b.dataset.remove,1);renderPreview()})}
+$("#imageInput").onchange=async e=>{for(const f of [...e.target.files].slice(0,4)){if(!f.type.startsWith("image/"))continue;if(f.size>6*1024*1024){toast(f.name+" is larger than 6 MB");continue}attachments.push({name:f.name,url:URL.createObjectURL(f)})}renderPreview();e.target.value=""};
+function startMic(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast("Speech recognition is unavailable. Try Chrome or Edge over HTTPS.");return}
+ if(recognition){recognition.stop();recognition=null;$("#micBtn").classList.remove("active");return}
+ recognition=new SR();recognition.lang=$("#langSelect").value;recognition.interimResults=true;recognition.continuous=false;
+ recognition.onresult=e=>{let t="";for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;$("#prompt").value=t;$("#prompt").style.height="auto";$("#prompt").style.height=Math.min($("#prompt").scrollHeight,150)+"px"};
+ recognition.onerror=e=>toast("Voice input: "+e.error);recognition.onend=()=>{$("#micBtn").classList.remove("active");recognition=null};
+ $("#micBtn").classList.add("active");try{recognition.start()}catch(e){toast("Microphone could not start")}
+}
+function speak(text){
+ if(!("speechSynthesis"in window)){toast("Speech synthesis is not supported");return}
+ if(speaking){speechSynthesis.cancel();speaking=false;return}
+ const u=new SpeechSynthesisUtterance(text.replace(/```[\s\S]*?```/g," code block "));
+ const lang=prefs.language==="hi-IN"?"hi-IN":"en-IN";u.lang=lang;
+ const voices=speechSynthesis.getVoices();const chosen=voices.find(v=>v.voiceURI===prefs.voiceURI)||voices.find(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2)))||null;if(chosen)u.voice=chosen;
+ u.rate=1;u.onend=u.onerror=()=>{speaking=false};speaking=true;speechSynthesis.speak(u);
+}
+function settingsModal(){
+ const voices=speechSynthesis?.getVoices?.()||[];
+ $("#modalRoot").innerHTML=`<div class="modalback" id="back"><div class="modal"><h2>Optivox settings</h2>
+ <div class="field"><label>Groq model</label><select id="setModel"><option value="openai/gpt-oss-20b">openai/gpt-oss-20b</option><option value="openai/gpt-oss-120b">openai/gpt-oss-120b</option><option value="meta-llama/llama-4-scout-17b-16e-instruct">meta-llama/llama-4-scout-17b-16e-instruct</option></select></div>
+ <div class="field"><label>Speech language</label><select id="setLang"><option value="en-IN">English (India)</option><option value="hi-IN">Hindi (India)</option></select></div>
+ <div class="field"><label>Speech voice (available browser voices)</label><select id="setVoice"><option value="">Automatic</option>${voices.map(v=>`<option value="${safe(v.voiceURI)}">${safe(v.name)} — ${safe(v.lang)}</option>`).join("")}</select></div>
+ <p style="font-size:11px;color:#999;line-height:1.6">Your API key is configured in the OPTIVOX_CONFIG object in this file. Do not publish a real private key in a public GitHub repository. Browser voice availability depends on your operating system.</p>
+ <div class="modalfoot"><button class="btn" id="cancel">Cancel</button><button class="btn primary" id="save">Save</button></div></div></div>`;
+ $("#setModel").value=prefs.model;$("#setLang").value=prefs.language;$("#setVoice").value=prefs.voiceURI;
+ $("#cancel").onclick=()=>$("#modalRoot").innerHTML="";$("#back").onclick=e=>{if(e.target.id==="back")$("#modalRoot").innerHTML=""};
+ $("#save").onclick=()=>{prefs={model:$("#setModel").value,language:$("#setLang").value,voiceURI:$("#setVoice").value};persistPrefs();$("#modelSelect").value=prefs.model;$("#langSelect").value=prefs.language;$("#modalRoot").innerHTML="";toast("Settings saved")};
+}
+$("#newChat").onclick=newChat;$("#settingsBtn").onclick=$("#settingsTop").onclick=settingsModal;$("#modelSelect").onchange=e=>{prefs.model=e.target.value;persistPrefs()};$("#langSelect").onchange=e=>{prefs.language=e.target.value;persistPrefs()};
+$("#sidebarBtn").onclick=()=>$("#sidebar").classList.toggle("open");$("#attachBtn").onclick=()=>$("#imageInput").click();$("#micBtn").onclick=startMic;$("#sendBtn").onclick=send;$("#stopBtn").onclick=()=>aborter?.abort();
+$("#prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+$("#prompt").addEventListener("input",e=>{e.target.style.height="auto";e.target.style.height=Math.min(e.target.scrollHeight,150)+"px"});
+$$(".suggestion").forEach(b=>b.onclick=()=>{$("#prompt").value=b.dataset.prompt;send()});
+$("#modelSelect").value=prefs.model;$("#langSelect").value=prefs.language;
+if(!chats.length){const c={id:id(),title:"New conversation",updated:Date.now(),messages:[]};chats.push(c);activeId=c.id;persist()}else activeId=chats[0].id;render();
+</script></body></html>'''
+
+path = Path("/mnt/data/index.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created {path} ({path.stat().st_size:,} bytes)")
