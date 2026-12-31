@@ -1,108 +1,113 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0d0b12">
-<meta name="description" content="Optivox.ai — a multimodal AI workspace created by Chirag Parashar.">
-<title>Optivox.ai — Multimodal AI Workspace</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#0d0b12;--side:#13101a;--surface:#191521;--surface2:#211b2c;--line:#30283b;--text:#f7f3fb;--muted:#a69bad;--purple:#a78bfa;--purple2:#7c3aed;--mint:#67e8d2;--danger:#fb7185}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 72% -15%,#51218a38,transparent 43%),var(--bg);color:var(--text);font:14px "DM Sans",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
-.app{min-height:100vh;display:flex}.sidebar{width:252px;flex:0 0 252px;background:#13101aeF;border-right:1px solid var(--line);padding:19px 14px;display:flex;flex-direction:column}.brand{padding:3px 9px 28px;font:700 22px "Space Grotesk";letter-spacing:-.8px}.brand span{color:#c4a5fd}.nav{display:grid;gap:7px}.nav button,.bottom button{background:transparent;border:1px solid transparent;color:#c9c0d1;text-align:left;padding:12px;border-radius:11px;transition:.2s}.nav button:hover,.nav button.active,.bottom button:hover{background:#2a2036;border-color:#443451;color:white}.nav .new{background:linear-gradient(120deg,#8b5cf6,#6d28d9);color:white}.bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:13px}.main{min-width:0;flex:1;min-height:100vh}.topbar{height:65px;padding:0 25px;border-bottom:1px solid #292230;display:flex;align-items:center;justify-content:space-between}.topbar strong{font:600 15px "Space Grotesk"}.topright{display:flex;align-items:center;gap:13px}.ready{font-size:12px;color:#86efac}.iconbtn,.btn{border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:9px 13px}.btn.primary{border:0;background:linear-gradient(120deg,#9b5cf6,#6d28d9)}.btn:hover,.iconbtn:hover{filter:brightness(1.15)}.content{width:min(980px,100%);margin:auto;padding:26px 25px 155px}.welcome{text-align:center;padding:55px 0 26px}.orb-logo{width:86px;height:86px;margin:auto;border-radius:27px;background:radial-gradient(circle at 30% 25%,#d8b4fe,#8b5cf6 54%,#32105e);box-shadow:0 0 65px #9333ea55;display:grid;place-items:center}.orb-logo svg{width:47px;height:47px}.welcome h1{font:700 clamp(33px,5vw,50px) "Space Grotesk";letter-spacing:-1.9px;margin:21px 0 8px}.gradient{background:linear-gradient(90deg,#e9d5ff,#a78bfa,#67e8d2);background-clip:text;color:transparent}.welcome p{color:var(--muted);margin:0}.ideas{max-width:700px;margin:27px auto;display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.idea{background:linear-gradient(145deg,#211a2b,#17131f);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;transition:.2s}.idea:hover{border-color:#8056ba;transform:translateY(-2px)}.idea b{display:block;margin-bottom:5px}.idea small{color:var(--muted)}#messages{max-width:800px;margin:auto}.message{display:flex;gap:11px;margin:22px 0;line-height:1.7}.message.user{justify-content:flex-end}.bubble{max-width:85%;padding:12px 15px;border-radius:15px;background:#292235;white-space:pre-wrap;overflow-wrap:anywhere}.message.assistant .bubble{max-width:100%;padding:2px 0;background:transparent}.avatar{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#c4b5fd,#67e8d2);color:#1b1027}.message img{display:block;max-width:220px;max-height:180px;object-fit:contain;border-radius:10px;margin-top:10px}.composer-wrap{position:fixed;z-index:10;bottom:0;left:252px;right:0;padding:17px 22px;background:linear-gradient(transparent,#0d0b12 25%)}.composer{max-width:850px;margin:auto;padding:10px 12px;background:#211a2a;border:1px solid #4b3b5b;border-radius:18px;box-shadow:0 10px 45px #0008}.composer textarea{width:100%;min-height:42px;max-height:140px;resize:none;background:transparent;border:0;outline:0;color:white;padding:7px}.composer-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}.toolset{display:flex;gap:5px;flex-wrap:wrap}.tool{border:0;background:transparent;color:#c9bfd2;border-radius:9px;padding:8px 10px}.tool:hover,.tool.active{background:#453354;color:#fff}.send{width:39px;height:37px;border:0;border-radius:10px;background:#eee6ff;color:#24152e;font-size:20px}.hint{text-align:center;color:#817789;font-size:10px;margin-top:8px}.modal-bg{position:fixed;z-index:30;inset:0;background:#050308d9;display:grid;place-items:center;padding:17px}.hidden{display:none!important}.modal{width:min(640px,100%);max-height:92vh;overflow:auto;background:#1c1625;border:1px solid #493a57;border-radius:18px;padding:21px}.modal h2{font:600 19px "Space Grotesk";margin:0 0 15px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:9px;background:#100d16;color:white;padding:10px}.field textarea{min-height:75px}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.live{position:fixed;z-index:40;inset:0;background:#0d0b12;display:flex;flex-direction:column}.live-head{height:62px;border-bottom:1px solid var(--line);padding:0 20px;display:flex;align-items:center;justify-content:space-between}.live-layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;padding:20px}.video-box{background:#1b1524;border:1px solid var(--line);border-radius:17px;display:grid;place-items:center;overflow:hidden;position:relative}.video-box video{width:100%;height:100%;object-fit:contain;transform:scaleX(-1)}.live-info{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}.live-orb{width:90px;height:90px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#e9d5ff,#9333ea 60%,#4c1d95);box-shadow:0 0 55px #9333ea66;font-size:34px}.live-controls{padding:15px;display:flex;justify-content:center;gap:10px;border-top:1px solid var(--line)}.live-controls button{width:47px;height:47px;border-radius:50%;background:#30233c;border:1px solid var(--line)}.live-controls .end{background:#a52a50}.editor{width:min(1000px,100%)}.editor-tools{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.editor-stage{background:#fff;border-radius:10px;overflow:hidden;display:grid;place-items:center;min-height:220px}.editor-stage canvas{max-width:100%;max-height:58vh}.editor-stage img{max-width:100%;max-height:58vh;object-fit:contain}.toast{position:fixed;z-index:100;bottom:22px;left:50%;transform:translateX(-50%);background:#f5edff;color:#21132e;padding:10px 15px;border-radius:10px;box-shadow:0 6px 30px #0008}
-@media(max-width:760px){.sidebar{display:none}.composer-wrap{left:0;padding:10px}.topbar{padding:0 14px}.content{padding:15px 13px 145px}.welcome{padding-top:36px}.ideas{grid-template-columns:1fr}.live-layout{grid-template-columns:1fr;grid-template-rows:minmax(180px,1fr) auto;padding:10px}.live-orb{width:57px;height:57px;font-size:24px}.bubble{max-width:92%}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Optivox.ai - Multimodal AI Workspace</title>
+  <style>
+    body {
+      margin: 0;
+      background: #0a0a0c;
+      color: #f1f1f5;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+    aside {
+      width: 260px;
+      background: #121316;
+      border-right: 1px solid #27272a;
+      display: flex;
+      flex-direction: column;
+      padding: 1rem;
+    }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 2rem;
+    }
+    .founder {
+      font-size: 0.75rem;
+      color: #a1a1aa;
+      margin-top: 0.25rem;
+    }
+    nav {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    button {
+      background: none;
+      border: none;
+      color: #d4d4d8;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    button:hover {
+      background: #27272a;
+      color: #fff;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .header {
+      padding: 1rem 2rem;
+      border-bottom: 1px solid #27272a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+    .promo {
+      background: #18181b;
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid #27272a;
+      max-width: 500px;
+    }
+  </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar">
- <div class="brand">Optivox<span>.ai</span></div>
- <nav class="nav">
-  <button class="new" id="newChat">＋ &nbsp; New chat</button>
-  <button id="canvasOpen">▧ &nbsp; Visual canvas</button>
-  <button id="liveOpen">◉ &nbsp; Camera & Live</button>
-  <button id="photoOpen">✧ &nbsp; Photo editor</button>
-  <button id="aboutOpen">ⓘ &nbsp; About</button>
- </nav>
- <div class="bottom"><button id="capabilities">◇ &nbsp; Capabilities</button></div>
-</aside>
-<main class="main">
- <header class="topbar"><strong>Optivox.ai <span style="color:#a78bfa">/</span> Workspace</strong><div class="topright"><span class="ready">● Local workspace</span><button class="iconbtn" id="topCanvas">Canvas</button></div></header>
- <section class="content">
-  <div class="welcome" id="welcome">
-   <div class="orb-logo"><svg viewBox="0 0 48 48" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="12" width="24" height="24" rx="6"/><path d="M18 7v5m6-5v5m6-5v5M18 36v5m6-5v5m6-5v5M7 18h5m-5 6h5m-5 6h5m24-12h5m-5 6h5m-5 6h5"/><path d="M19 27l5-9 5 9m-8-3h6"/></svg></div>
-   <h1>Think beyond <span class="gradient">text.</span></h1>
-   <p>A multimodal workspace. <span style="color:#d8b4fe">Created by Chirag Parashar.</span></p>
-   <div class="ideas">
-    <button class="idea" data-prompt="Explain a difficult concept in simple terms with an example."><b>✧ Explain anything</b><small>Make complex ideas easier to understand.</small></button>
-    <button class="idea" data-prompt="Help me build a responsive website using HTML, CSS and JavaScript."><b>⌘ Build something</b><small>Plan, code and debug a project.</small></button>
-    <button class="idea" data-prompt="Give me five creative project ideas."><b>◈ Brainstorm ideas</b><small>Explore a fresh direction.</small></button>
-    <button class="idea" data-prompt="Create a practical step-by-step learning plan."><b>↗ Make a plan</b><small>Turn a goal into clear actions.</small></button>
-   </div>
-  </div>
-  <div id="messages"></div>
- </section>
-</main>
-</div>
-<div class="composer-wrap"><div class="composer"><div id="attachments" style="font-size:11px;color:#d8b4fe;padding:2px 6px"></div><textarea id="prompt" rows="1" placeholder="Message Optivox.ai…"></textarea><div class="composer-actions"><div class="toolset"><button class="tool" id="attach">＋ Attach</button><input type="file" id="fileInput" hidden multiple accept="image/*,.txt,.md,.pdf"><button class="tool" id="voice">🎙 Voice</button><button class="tool" id="liveShortcut">◉ Camera</button><button class="tool" id="photoShortcut">✧ Edit photo</button><button class="tool" id="canvasShortcut">▧ Canvas</button></div><button class="send" id="send">↑</button></div></div><div class="hint">Browser-only demo · AI model reasoning requires an inference engine; camera and speech require browser permission.</div></div>
-<div class="modal-bg hidden" id="modalBg"><div class="modal" id="modal"></div></div>
-<div class="live hidden" id="live"><div class="live-head"><b>Optivox Live · Camera preview</b><button class="btn" id="closeLive">Close ✕</button></div><div class="live-layout"><div class="video-box"><video id="cameraVideo" autoplay playsinline muted></video><span id="cameraOff" style="color:#aaa">Camera is off</span></div><div class="live-info"><div class="live-orb">✦</div><b>Visual workspace</b><p id="liveStatus" style="color:#aaa">Start your camera to preview.</p><button class="btn" id="capture">Capture frame to chat</button></div></div><div class="live-controls"><button id="cameraBtn" title="Camera">📷</button><button id="switchCamera" title="Switch camera">↻</button><button id="liveVoice" title="Voice input">🎙</button><button class="end" id="endLive" title="End">✕</button></div></div>
-<script>
-(()=>{'use strict';
-const $=s=>document.querySelector(s);let chat=[],picked=[],cameraStream=null,recognition=null,facing='user',photoImage=null,photoCanvas=null,filter='none';
-const founder='Created by Chirag Parashar';
-function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2300)}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function add(role,text,imgs=[]){chat.push({role,text,imgs});render()}
-function render(){const box=$('#messages');box.innerHTML='';$('#welcome').classList.toggle('hidden',chat.length>0);chat.forEach(m=>{const e=document.createElement('div');e.className='message '+m.role;e.innerHTML=(m.role==='assistant'?'<div class="avatar">✦</div>':'')+`<div class="bubble">${esc(m.text).replace(/\n/g,'<br>')}${m.imgs.map(u=>`<img src="${u}" alt="Attachment">`).join('')}</div>`+(m.role==='user'?'<div class="avatar">C</div>':'');box.append(e)});window.scrollTo(0,document.body.scrollHeight)}
-function fileData(f){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)})}
-$('#attach').onclick=()=>$('#fileInput').click();
-$('#fileInput').onchange=async e=>{picked=[];for(const f of [...e.target.files].slice(0,6)){if(f.size>10*1024*1024){toast(f.name+' exceeds 10 MB');continue}picked.push({name:f.name,data:f.type.startsWith('image/')?await fileData(f):null})}$('#attachments').textContent=picked.map(x=>'📎 '+x.name).join(' · ')};
-function localReply(q,hasImage){const s=q.toLowerCase();
- if(/\b(who|what).*(found|built|created|owner)|founder|who made you|who owns optivox/.test(s))return 'Created by Chirag Parashar. Optivox.ai is designed as a multimodal workspace for conversation, voice, visual exploration and creative editing.';
- if(hasImage)return 'Your image is attached in the conversation. This static GitHub Pages version can preview and edit images in your browser, but it does not include a vision-language model to reliably identify objects or answer detailed questions about the image.';
- if(/\b(hello|hi|hey|good morning|good evening)\b/.test(s))return 'Hello! Welcome to Optivox.ai. I can help with writing, planning, coding, and creative workflows. What would you like to work on?';
- if(/\b(optivox|best ai|premier)\b/.test(s))return 'Optivox.ai brings chat, browser voice tools, camera preview, photo editing and a visual canvas together in one workspace. It is built to be a strong creative and productivity companion. Created by Chirag Parashar.';
- if(/\b(help|features|capabilities)\b/.test(s))return 'This workspace includes a chat interface, speech-to-text, spoken replies, camera preview, image upload, browser photo adjustments and a Fabric.js canvas. For model-quality reasoning and live vision, connect a model runtime or secure inference backend.';
- if(/\b(code|html|css|javascript|website|web app)\b/.test(s))return 'I can help plan and draft web projects. Tell me the exact feature or paste the code you want to work on. Note: this demo’s built-in reply engine is rule-based, not a full language model.';
- return 'Thanks for your message. This GitHub Pages build is a front-end prototype with local demo replies. A static HTML file cannot independently provide ChatGPT-level reasoning: that requires a language model running locally in the browser or a hosted inference service. The interface and browser tools work without an API key.';
-}
-async function send(){const q=$('#prompt').value.trim();if(!q&&!picked.length)return;const imgs=picked.filter(x=>x.data).map(x=>x.data);add('user',q||'Please inspect this attachment.',imgs);$('#prompt').value='';picked=[];$('#fileInput').value='';$('#attachments').textContent='';$('#send').disabled=true;$('#send').textContent='…';await new Promise(r=>setTimeout(r,250));add('assistant',localReply(q,imgs.length>0));$('#send').disabled=false;$('#send').textContent='↑'}
-$('#send').onclick=send;$('#prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};$('#prompt').oninput=e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,140)+'px'};
-$('#newChat').onclick=()=>{chat=[];render();$('#prompt').focus()};document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{$('#prompt').value=b.dataset.prompt;send()});
-function modal(html){$('#modal').innerHTML=html;$('#modalBg').classList.remove('hidden')}
-function closeModal(){$('#modalBg').classList.add('hidden')}
-$('#modalBg').onclick=e=>{if(e.target===$('#modalBg'))closeModal()};
-function about(){modal(`<h2>About Optivox.ai</h2><p><b>${founder}</b></p><p style="color:#b6a9c5">Optivox.ai is a responsive multimodal workspace prototype with chat UI, browser speech tools, camera preview, photo adjustments and a Fabric.js visual canvas.</p><p style="color:#b6a9c5">This static site does not bundle a ChatGPT-class model. For full AI reasoning, real-time voice conversation and semantic image understanding, a model runtime is required. A GitHub Pages site cannot safely hide private API credentials.</p><div class="actions"><button class="btn primary" id="dismiss">Close</button></div>`);$('#dismiss').onclick=closeModal}
-$('#aboutOpen').onclick=about;$('#capabilities').onclick=()=>{modal(`<h2>Workspace capabilities</h2><ul style="line-height:2;color:#d7cddd"><li>Chat interface with local demo responses</li><li>Speech recognition and text-to-speech using browser APIs</li><li>Camera preview and frame capture</li><li>Photo filters, rotate, flip and download</li><li>Fabric.js drawing, text and shape editing</li><li>Responsive layout suitable for GitHub Pages</li></ul><p style="color:#aaa">Full model intelligence and real-time multimodal understanding need a local model runtime or secure inference service.</p><div class="actions"><button class="btn primary" id="dismiss">Close</button></div>`);$('#dismiss').onclick=closeModal};
-function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Speech recognition is unavailable in this browser. Try a supported Chromium browser.');return}if(recognition){recognition.stop();recognition=null;$('#voice').classList.remove('active');return}recognition=new SR();recognition.lang='en-IN';recognition.interimResults=true;recognition.continuous=false;recognition.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;$('#prompt').value=t};recognition.onend=()=>{$('#voice').classList.remove('active');recognition=null};recognition.onerror=e=>toast('Speech recognition: '+e.error);recognition.start();$('#voice').classList.add('active')}
-$('#voice').onclick=startVoice;
-function speakLast(){const last=[...chat].reverse().find(m=>m.role==='assistant');if(!last)return toast('No assistant response yet');if(!('speechSynthesis'in window))return toast('Text-to-speech unavailable');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(last.text);u.lang='en-IN';speechSynthesis.speak(u)}
-function openLive(){$('#live').classList.remove('hidden')}$('#liveOpen').onclick=$('#liveShortcut').onclick=openLive;
-async function stopCamera(){if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;$('#cameraVideo').srcObject=null;$('#cameraOff').classList.remove('hidden')}
-async function closeLive(){await stopCamera();$('#live').classList.add('hidden')}
-$('#closeLive').onclick=$('#endLive').onclick=closeLive;
-$('#cameraBtn').onclick=async()=>{if(cameraStream){await stopCamera();$('#liveStatus').textContent='Camera is off.';return}try{cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});$('#cameraVideo').srcObject=cameraStream;$('#cameraOff').classList.add('hidden');$('#liveStatus').textContent='Camera preview active. Capture a frame to attach it to chat.'}catch(e){toast('Camera permission denied or unavailable: '+e.message)}};
-$('#switchCamera').onclick=async()=>{facing=facing==='user'?'environment':'user';if(cameraStream){await stopCamera();$('#cameraBtn').click()}};
-$('#liveVoice').onclick=()=>{closeLive();startVoice()};
-$('#capture').onclick=()=>{if(!cameraStream)return toast('Turn on the camera first');const v=$('#cameraVideo'),c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);picked.push({name:'camera-capture.png',data:c.toDataURL('image/png')});$('#attachments').textContent='📎 camera-capture.png';closeLive();toast('Frame attached. Add a question and send it.')};
-function openPhoto(){modal(`<div class="editor"><h2>Photo editor</h2><div class="field"><label>Choose an image</label><input type="file" id="photoFile" accept="image/*"></div><div class="editor-tools"><button class="btn" id="normal">Original</button><button class="btn" id="gray">Grayscale</button><button class="btn" id="sepia">Sepia</button><button class="btn" id="bright">Brighten</button><button class="btn" id="rotate">Rotate 90°</button><button class="btn" id="flipPhoto">Flip</button><button class="btn primary" id="savePhoto">Download image</button></div><div class="editor-stage"><canvas id="photoCanvas" width="720" height="420"></canvas></div><div class="actions"><button class="btn" id="closePhoto">Close</button></div></div>`);
- const c=$('#photoCanvas'),ctx=c.getContext('2d');let image=null,angle=0,flipped=false,current='none';
- function draw(){ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);if(!image)return;ctx.save();ctx.translate(c.width/2,c.height/2);ctx.rotate(angle*Math.PI/180);ctx.scale(flipped?-1:1,1);let w=image.width,h=image.height,scale=Math.min((c.width-30)/(angle%180? h:w),(c.height-30)/(angle%180?w:h));ctx.filter=current==='gray'?'grayscale(1)':current==='sepia'?'sepia(1)':current==='bright'?'brightness(1.25)':'none';ctx.drawImage(image,-w*scale/2,-h*scale/2,w*scale,h*scale);ctx.restore();ctx.filter='none'}
- $('#photoFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);image=new Image();image.onload=()=>{angle=0;flipped=false;current='none';draw();URL.revokeObjectURL(u)};image.src=u};
- $('#normal').onclick=()=>{current='none';draw()};$('#gray').onclick=()=>{current='gray';draw()};$('#sepia').onclick=()=>{current='sepia';draw()};$('#bright').onclick=()=>{current='bright';draw()};$('#rotate').onclick=()=>{angle=(angle+90)%360;draw()};$('#flipPhoto').onclick=()=>{flipped=!flipped;draw()};$('#savePhoto').onclick=()=>{if(!image)return toast('Choose a photo first');const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='optivox-edited-photo.png';a.click()};$('#closePhoto').onclick=closeModal;
-}
-$('#photoOpen').onclick=$('#photoShortcut').onclick=openPhoto;
-function openCanvas(){if(!window.fabric)return toast('Fabric.js did not load. Check your internet connection.');modal(`<div class="editor"><h2>Visual canvas</h2><div class="editor-tools"><button class="btn" id="rect">Rectangle</button><button class="btn" id="circle">Circle</button><button class="btn" id="textObj">Text</button><button class="btn" id="draw">✎ Draw</button><button class="btn" id="deleteObj">Delete</button><button class="btn" id="clearCanvas">Clear</button><button class="btn primary" id="exportCanvas">Export PNG</button></div><div class="editor-stage" style="height:min(58vh,540px);display:block"><canvas id="fabricCanvas"></canvas></div><div class="actions"><button class="btn" id="closeCanvas">Close</button></div></div>`);
- const stage=$('.editor-stage'),fc=new fabric.Canvas('fabricCanvas',{width:stage.clientWidth,height:stage.clientHeight,backgroundColor:'#fff',preserveObjectStacking:true});fc.freeDrawingBrush.width=3;fc.freeDrawingBrush.color='#7c3aed';
- $('#rect').onclick=()=>fc.add(new fabric.Rect({left:65,top:60,width:155,height:95,fill:'#ddd6fe',stroke:'#7c3aed',strokeWidth:2,rx:8,ry:8}));$('#circle').onclick=()=>fc.add(new fabric.Circle({left:125,top:100,radius:48,fill:'#a5f3fc',stroke:'#0891b2',strokeWidth:2}));$('#textObj').onclick=()=>{const t=new fabric.IText('Edit this text',{left:90,top:90,fill:'#21152f',fontSize:27});fc.add(t);fc.setActiveObject(t);t.enterEditing()};$('#draw').onclick=()=>{fc.isDrawingMode=!fc.isDrawingMode;$('#draw').classList.toggle('primary',fc.isDrawingMode)};$('#deleteObj').onclick=()=>{const o=fc.getActiveObject();if(o)fc.remove(o)};$('#clearCanvas').onclick=()=>{if(confirm('Clear canvas?'))fc.clear()};$('#exportCanvas').onclick=()=>{const a=document.createElement('a');a.href=fc.toDataURL({format:'png',multiplier:2});a.download='optivox-canvas.png';a.click()};$('#closeCanvas').onclick=()=>{fc.dispose();closeModal()};
-}
-$('#canvasOpen').onclick=$('#topCanvas').onclick=$('#canvasShortcut').onclick=openCanvas;
-render();
-})();
-</script>
+  <aside>
+    <div class="brand">
+      Optivox.ai
+      <div class="founder">Created by Chirag Parashar</div>
+    </div>
+    <nav>
+      <button>+ New Chat</button>
+      <button>Voice Mode</button>
+      <button>Camera & Input</button>
+      <button>Edit Photo</button>
+      <button>Canvas Projects</button>
+    </nav>
+  </aside>
+  <main>
+    <div class="header">
+      <div>Optivox Workspace</div>
+      <div>Autonomous Ready</div>
+    </div>
+    <div class="content">
+      <div class="promo">
+        <h2>Welcome to Optivox.ai</h2>
+        <p>Experience multimodal AI, real-time voice, and creative canvas powered autonomously.</p>
+      </div>
+    </div>
+  </main>
 </body>
 </html>
